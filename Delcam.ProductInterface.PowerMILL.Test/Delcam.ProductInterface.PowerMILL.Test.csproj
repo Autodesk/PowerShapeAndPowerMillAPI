@@ -91,6 +91,7 @@
     <Compile Include="PMEntityTests\PMBoundaryTests.cs" />
     <Compile Include="PMEntityTests\PMFeatureGroupTests.cs" />
     <Compile Include="PMEntityTests\PMFeatureSetTests.cs" />
+    <Compile Include="PMEntityTests\PMFeatureSetHolesTest.cs" />
     <Compile Include="PMEntityTests\PMLevelOrSetTests.cs" />
     <Compile Include="PMEntityTests\PMMacroTest.cs" />
     <Compile Include="PMEntityTests\PMModelTest.cs" />
@@ -134,6 +135,7 @@
     <None Include="Files\PMfiles\Models\f-f Bridge 1 CementGap 1.dgk" />
     <None Include="Files\PMfiles\Models\SingleMesh.dmt" />
     <None Include="Files\PMfiles\Models\HolesBlock.dgk" />
+    <None Include="Files\PMfiles\Models\HoleCircles.dgk" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\active_entity.pmldat" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\BasicToolPath.pmlprj" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\Default_Thickness.pmldat" />
