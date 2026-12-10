@@ -174,7 +174,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             }
             set
             {
-                SetParameter("Workplane", value.Name);
+                SetParameter("Workplane", value.Name, false);
             }
         }
 
