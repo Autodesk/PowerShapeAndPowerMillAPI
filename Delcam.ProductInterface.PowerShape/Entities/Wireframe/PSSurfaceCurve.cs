@@ -775,6 +775,9 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         public void Rotate(Axes rotationAxis, Degree rotationAngle, Point rotationOrigin = null)
         {
             // Because the code is different, the surface curve does not implement IRotateable
+            // Select the surface curve, so the rotation applies to it
+            AddToSelection(true);
+
             // Carry out operation
             _powerSHAPE.DoCommand("EDIT SUBEDITS ON");
             _powerSHAPE.DoCommand("EDIT ROTATE");
