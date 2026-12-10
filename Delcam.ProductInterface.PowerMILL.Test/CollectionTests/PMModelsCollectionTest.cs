@@ -139,6 +139,66 @@ namespace Autodesk.ProductInterface.PowerMILLTest.CollectionTests
             var duplicatedModel = model.Duplicate();
             Assert.IsNotNull(duplicatedModel.BoundingBox);
         }
+
+        [Test]
+        public void SelectAllAndDeselectAllModelsTest()
+        {
+            // The test block has 13 surfaces
+            var model = _powerMill.ActiveProject.Models.CreateModel(TestFiles.HolesBlock);
+
+            _powerMill.ActiveProject.Models.SelectAll();
+            Assert.That(model.SelectedSurfacesCount, Is.EqualTo(13));
+
+            _powerMill.ActiveProject.Models.DeselectAll();
+            Assert.That(model.SelectedSurfacesCount, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void SelectModelsByColourTest()
+        {
+            // The test block has one red surface: the wall of its tapped hole
+            var model = _powerMill.ActiveProject.Models.CreateModel(TestFiles.HolesBlock);
+            _powerMill.ActiveProject.Models.SelectAll();
+
+            _powerMill.ActiveProject.Models.SelectByColour(255, 0, 0);
+
+            // The colour selection replaces the previous one
+            Assert.That(model.SelectedSurfacesCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ReverseSelectedSurfacesOfModelTest()
+        {
+            var model = _powerMill.ActiveProject.Models.CreateModel(TestFiles.HolesBlock);
+            _powerMill.ActiveProject.Models.SelectVisibleReversed();
+            var reversedBefore = model.SelectedSurfacesCount;
+
+            // Reverse every surface of the model
+            _powerMill.ActiveProject.Models.SelectAll();
+            model.ReverseSelected();
+
+            // The visible reversed surfaces depend on the view, but they change once all are reversed
+            _powerMill.ActiveProject.Models.DeselectAll();
+            _powerMill.ActiveProject.Models.SelectVisibleReversed();
+            Assert.That(model.SelectedSurfacesCount, Is.Not.EqualTo(reversedBefore));
+        }
+
+        [Test]
+        public void ReverseSelectedSurfacesOfAllModelsTest()
+        {
+            var model = _powerMill.ActiveProject.Models.CreateModel(TestFiles.HolesBlock);
+            model.SelectVisibleReversed();
+            var reversedBefore = model.SelectedSurfacesCount;
+
+            // Reverse every surface of every model
+            _powerMill.ActiveProject.Models.SelectAll();
+            _powerMill.ActiveProject.Models.ReverseSelected();
+
+            // The visible reversed surfaces depend on the view, but they change once all are reversed
+            _powerMill.ActiveProject.Models.DeselectAll();
+            model.SelectVisibleReversed();
+            Assert.That(model.SelectedSurfacesCount, Is.Not.EqualTo(reversedBefore));
+        }
         #endregion
     }
 }

@@ -82,6 +82,14 @@ namespace Autodesk.ProductInterface.PowerMILL
             return newFeatureset;
         }
 
+        /// <summary>
+        /// Finds where holes of all the feature sets intersect each other.
+        /// </summary>
+        public void FindHoleIntersections()
+        {
+            _powerMILL.DoCommand("EDIT FEATURESET ALL INTSCT_HOLES");
+        }
+
         #endregion
     }
 }

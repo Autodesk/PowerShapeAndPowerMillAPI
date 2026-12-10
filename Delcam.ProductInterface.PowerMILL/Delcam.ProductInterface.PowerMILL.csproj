@@ -111,6 +111,9 @@
     <Compile Include="Classes\Tool\PMToolGroovingTurning.cs" />
     <Compile Include="Classes\Tool\PMToolProfilingTurning.cs" />
     <Compile Include="Enums\BoundaryBooleanTypes.cs" />
+    <Compile Include="Enums\HoleCreationSources.cs" />
+    <Compile Include="Enums\HoleDepthDefinitions.cs" />
+    <Compile Include="Enums\HoleDirections.cs" />
     <Compile Include="Enums\DefaultLinkTypes.cs" />
     <Compile Include="Enums\MoveDirection.cs" />
     <Compile Include="Classes\PMConnections.cs" />
@@ -129,6 +132,9 @@
     <Compile Include="Classes\PMEntity.cs" />
     <Compile Include="Classes\PMEntityFactory.cs" />
     <Compile Include="Classes\PMFeatureSet.cs" />
+    <Compile Include="Classes\Holes\PMHole.cs" />
+    <Compile Include="Classes\Holes\PMHoleCreationOptions.cs" />
+    <Compile Include="Classes\Holes\PMHoleSection.cs" />
     <Compile Include="Classes\PMFeatureSetsCollection.cs" />
     <Compile Include="Classes\PMGroup.cs" />
     <Compile Include="Classes\PMGroupsCollection.cs" />
