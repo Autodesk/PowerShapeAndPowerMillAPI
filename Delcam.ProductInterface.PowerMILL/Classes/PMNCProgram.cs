@@ -252,8 +252,9 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public void Write()
         {
-            // Write out the NCProgram
-            PowerMill.DoCommand("ACTIVATE NCPROGRAM \"" + Name + "\"", "KEEP NCPROGRAM \"" + Name + "\"");
+            // Write out the NCProgram. YES answers PowerMill's "Overwrite existing file ?" question on the same line,
+            // which otherwise blocks the call when the output file exists
+            PowerMill.DoCommand("ACTIVATE NCPROGRAM \"" + Name + "\"", "KEEP NCPROGRAM \"" + Name + "\" YES");
         }
 
         #endregion

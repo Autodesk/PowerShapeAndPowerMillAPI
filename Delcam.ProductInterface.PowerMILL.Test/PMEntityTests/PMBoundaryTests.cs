@@ -147,6 +147,23 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
         }
 
         [Test]
+        public void WriteToExistingFileTest()
+        {
+            // PowerMill asks before overwriting a file, and the question blocks the call
+            PMBoundary boundary = _powerMILL.ActiveProject.Boundaries.CreateBoundary(TestFiles.CurvesFiles);
+            var testFile = FileSystem.File.CreateTemporaryFile("pic");
+            boundary.WriteToFile(testFile);
+            var firstWrite = System.IO.File.GetLastWriteTimeUtc(testFile.Path);
+            System.Threading.Thread.Sleep(1100);
+
+            boundary.WriteToFile(testFile);
+
+            var secondWrite = System.IO.File.GetLastWriteTimeUtc(testFile.Path);
+            testFile.Delete();
+            Assert.That(secondWrite, Is.GreaterThan(firstWrite));
+        }
+
+        [Test]
         public void ToPolylinesTest()
         {
             PMBoundary boundary = _powerMILL.ActiveProject.Boundaries.CreateBoundary(TestFiles.CurvesFiles);

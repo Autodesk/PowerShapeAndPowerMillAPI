@@ -88,6 +88,8 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <param name="file">The file to write to.</param>
         public void WriteToFile(File file)
         {
+            // Delete the file if it already exists: PowerMill asks before overwriting it, and the question blocks the call
+            file.Delete();
             PowerMill.DoCommand("KEEP BOUNDARY \"" + Name + "\" FILESAVE \"" + file.Path + "\"");
         }
 
