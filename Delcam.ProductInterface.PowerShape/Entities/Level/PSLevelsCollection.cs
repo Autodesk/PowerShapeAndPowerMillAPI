@@ -115,6 +115,16 @@ namespace Autodesk.ProductInterface.PowerSHAPE
             _powerSHAPE.DoCommand("LEVEL OPTIONS DEACTIVATE_ALL");
         }
 
+        /// <summary>
+        /// Activates the specified Level and deactivates all the others.
+        /// </summary>
+        /// <param name="level">The Level to keep active.</param>
+        public void Isolate(PSLevel level)
+        {
+            DeactivateAllLevels();
+            level.IsActive = true;
+        }
+
         #endregion
     }
 }
