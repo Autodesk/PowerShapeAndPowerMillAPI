@@ -375,6 +375,9 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// <returns>Created arc</returns>
         public PSCurve ScaleToCurve(double offsetX, double offsetY, double offsetZ, Point scaleOrigin = null)
         {
+            // Select the arc, so the scale applies to it
+            AddToSelection(true);
+
             // Open dialog
             _powerSHAPE.DoCommand("EDIT SCALE");
             _powerSHAPE.DoCommand("NOKEEP");
