@@ -159,12 +159,28 @@ namespace Autodesk.ProductInterface.PowerMILL
 
         /// <summary>
         /// The distance at which a short link becomes a long link.
+        /// <exception cref="InvalidPowerMillVersionException">
+        /// This feature available on PowerMILL 2016 and lower versions,
+        /// otherwise exception will be thrown
+        /// </exception>
         /// </summary>
         /// threshold
         public MM ShortLinkToLongLinkThreshold
         {
-            get { return _toolpath.GetParameterDoubleValue(GetPropertyFullName(Resources.ShortLinkThersholdToLong)); }
-            set { _toolpath.SetParameter(GetPropertyFullName(Resources.ShortLinkThersholdToLong), value); }
+            get
+            {
+                CheckMaximumVersion(PMEntity.POWER_MILL_2016,
+                                    _toolpath.Version,
+                                    GetPropertyFullName(Resources.ShortLinkThersholdToLong));
+                return _toolpath.GetParameterDoubleValue(GetPropertyFullName(Resources.ShortLinkThersholdToLong));
+            }
+            set
+            {
+                CheckMaximumVersion(PMEntity.POWER_MILL_2016,
+                                    _toolpath.Version,
+                                    GetPropertyFullName(Resources.ShortLinkThersholdToLong));
+                _toolpath.SetParameter(GetPropertyFullName(Resources.ShortLinkThersholdToLong), value);
+            }
         }
 
         /// <summary>

@@ -468,6 +468,22 @@ namespace Autodesk.ProductInterface.PowerMILLTest
         }
 
         [Test]
+        public void ShortLinkToLongLinkThresholdAfterPowerMill2016Test()
+        {
+            if (_powerMill.Version.Major <= PMEntity.POWER_MILL_2016.Major)
+            {
+                Console.WriteLine(@"ShortLinkToLongLinkThreshold is supported in 2016");
+                return;
+            }
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var connections = _powerMill.ActiveProject.Toolpaths.First().Connections;
+
+            MM threshold;
+            Assert.Throws<InvalidPowerMillVersionException>(() => threshold = connections.ShortLinkToLongLinkThreshold);
+            Assert.Throws<InvalidPowerMillVersionException>(() => connections.ShortLinkToLongLinkThreshold = 10);
+        }
+
+        [Test]
         public void ConnectionForPowerMill2017Test()
         {
             if (_powerMill.Version.Major < PMEntity.POWER_MILL_2017.Major)
