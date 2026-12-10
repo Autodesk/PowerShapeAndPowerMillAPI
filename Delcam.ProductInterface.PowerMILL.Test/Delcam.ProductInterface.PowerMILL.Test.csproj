@@ -133,6 +133,7 @@
     <None Include="Files\PMfiles\FeatureGroupsProject\x1f61a7d05bab465b0000248600000000.pmlent" />
     <None Include="Files\PMfiles\Models\f-f Bridge 1 CementGap 1.dgk" />
     <None Include="Files\PMfiles\Models\SingleMesh.dmt" />
+    <None Include="Files\PMfiles\Models\HolesBlock.dgk" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\active_entity.pmldat" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\BasicToolPath.pmlprj" />
     <None Include="Files\PMfiles\PM2013_Projects\BasicToolPath\Default_Thickness.pmldat" />

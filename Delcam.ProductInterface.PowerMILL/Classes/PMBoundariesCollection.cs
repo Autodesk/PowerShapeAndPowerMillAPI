@@ -144,6 +144,62 @@ namespace Autodesk.ProductInterface.PowerMILL
         }
 
         /// <summary>
+        /// Creates one Boundary from several Polylines, one curve per Polyline, and adds it to the boundaries collection.
+        /// </summary>
+        /// <param name="polylines">The Polylines to create the Boundary from.</param>
+        /// <returns>The new PMBoundary, or null when there are no Polylines.</returns>
+        public PMBoundary CreateBoundary(IEnumerable<Polyline> polylines)
+        {
+            var curves = polylines.ToList();
+            if (curves.Count == 0)
+            {
+                return null;
+            }
+
+            // The first curve creates the boundary, the others are inserted into it
+            var boundary = CreateBoundary(curves[0]);
+            foreach (var polyline in curves.Skip(1))
+            {
+                var file = FileSystem.File.CreateTemporaryFile("pic");
+                try
+                {
+                    polyline.WriteToDUCTPictureFile(file);
+                    boundary.InsertFile(file);
+                }
+                finally
+                {
+                    file.Delete();
+                }
+            }
+            return boundary;
+        }
+
+        /// <summary>
+        /// Creates a circular Boundary, made of straight chords, in the XY plane of the world, and adds it to the
+        /// boundaries collection.
+        /// </summary>
+        /// <param name="centre">The centre of the circle. The circle lies at the centre's Z.</param>
+        /// <param name="radius">The radius of the circle.</param>
+        /// <param name="numberOfChords">The number of straight chords the circle is made of.</param>
+        /// <returns>The new PMBoundary.</returns>
+        public PMBoundary CreateCircularBoundary(Point centre, MM radius, int numberOfChords = 90)
+        {
+            if (numberOfChords < 3)
+            {
+                throw new ArgumentOutOfRangeException("numberOfChords", "A circle needs at least 3 chords.");
+            }
+
+            // Points around the circle, with the first point repeated at the end to close it
+            var points = new List<Point>();
+            for (var i = 0; i <= numberOfChords; i++)
+            {
+                var angle = 2 * Math.PI * (i % numberOfChords) / numberOfChords;
+                points.Add(new Point(centre.X + radius * Math.Cos(angle), centre.Y + radius * Math.Sin(angle), centre.Z));
+            }
+            return CreateBoundary(new Polyline(points));
+        }
+
+        /// <summary>
         /// Creates a Block Boundary in PowerMill.
         /// </summary>        
         /// <returns></returns>
