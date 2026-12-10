@@ -46,6 +46,7 @@ namespace Autodesk.ProductInterface.PowerMILLTest.Files
         public static Directory PMModelDir = FetchDirectory("Models");
         public static File TestModelSurfaceFile1 = new File(FetchTestFile("Mesh.dgk"));
         public static File SingleMesh = new File(FetchTestFile("SingleMesh.dmt"));
+        public static File HolesBlock = new File(FetchTestFile("HolesBlock.dgk"));
 
         #endregion
 
