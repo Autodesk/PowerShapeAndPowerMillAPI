@@ -496,6 +496,202 @@ namespace Autodesk.ProductInterface.PowerMILL
         }
 
         /// <summary>
+        /// Gets and sets whether toolpath segments are trimmed so that the leads fit.
+        /// </summary>
+        public bool TrimSegmentsToFitLeads
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.TrimSegmentsToFitLeads"); }
+            set { _toolpath.SetParameter("Connections.TrimSegmentsToFitLeads", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether the start points of closed segments are staggered.
+        /// </summary>
+        public bool StaggerStartPoints
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.StaggerStartPoints"); }
+            set { _toolpath.SetParameter("Connections.StaggerStartPoints", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether the first lead in has its own settings (FirstLeadIn).
+        /// </summary>
+        public bool SeparateFirstLeadIn
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.SeparateFirstLeadIn"); }
+            set { _toolpath.SetParameter("Connections.SeparateFirstLeadIn", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether the last lead out has its own settings (LastLeadOut).
+        /// </summary>
+        public bool SeparateLastLeadOut
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.SeparateLastLeadOut"); }
+            set { _toolpath.SetParameter("Connections.SeparateLastLeadOut", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the plunge distance of rapid links.
+        /// </summary>
+        public MM PlungeDistance
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.PlungeDistance"); }
+            set { _toolpath.SetParameter("Connections.PlungeDistance", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the axial clearance of skim links.
+        /// </summary>
+        public MM SkimDistance
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.SkimDistance"); }
+            set { _toolpath.SetParameter("Connections.SkimDistance", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the radial clearance of skim links.
+        /// </summary>
+        public double RadialClearance
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.RadialClearance"); }
+            set { _toolpath.SetParameter("Connections.RadialClearance", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the plane skim links move in.
+        /// </summary>
+        public SkimPlaneTypes SkimPlane
+        {
+            get { return ParameterValues.FromParameter<SkimPlaneTypes>(_toolpath.GetParameter("Connections.SkimPlane.Type")); }
+            set { _toolpath.SetParameter("Connections.SkimPlane.Type", ParameterValues.ToParameter(value)); }
+        }
+
+        /// <summary>
+        /// Gets whether a link choice is restricted by its constraints.
+        /// </summary>
+        /// <param name="linkIndex">The link choice, 0 to 4.</param>
+        /// <returns>True if the constraints apply.</returns>
+        public bool GetApplyLinkConstraints(int linkIndex)
+        {
+            return _toolpath.GetParameterBooleanValue(LinkPath(linkIndex) + ".ApplyConstraints");
+        }
+
+        /// <summary>
+        /// Sets whether a link choice is restricted by its constraints.
+        /// </summary>
+        /// <param name="linkIndex">The link choice, 0 to 4.</param>
+        /// <param name="apply">True to apply the constraints.</param>
+        public void SetApplyLinkConstraints(int linkIndex, bool apply)
+        {
+            _toolpath.SetParameter(LinkPath(linkIndex) + ".ApplyConstraints", apply);
+        }
+
+        /// <summary>
+        /// Gets a constraint of a link choice.
+        /// </summary>
+        /// <param name="linkIndex">The link choice, 0 to 4.</param>
+        /// <param name="constraintIndex">The constraint, 0 to 3.</param>
+        /// <returns>The constraint.</returns>
+        public PMLinkConstraint GetLinkConstraint(int linkIndex, int constraintIndex)
+        {
+            return new PMLinkConstraint(_toolpath, linkIndex, constraintIndex);
+        }
+
+        /// <summary>
+        /// Gets and sets whether leads and links use the point distribution of the strategy.
+        /// </summary>
+        public bool PointDistributionUseToolpathSettings
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.PointDistribution.UseToolpathSettings"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.UseToolpathSettings", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether rapid links use their own point distribution (the RapidPointDistribution settings).
+        /// </summary>
+        public bool RapidPointDistribution
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.PointDistribution.Rapid.Active"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.Active", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets how the points of rapid links are distributed. Needs RapidPointDistribution.
+        /// </summary>
+        public PointDistributionFilters RapidPointDistributionFilter
+        {
+            get
+            {
+                return ParameterValues.FromParameter<PointDistributionFilters>(
+                    _toolpath.GetParameter("Connections.PointDistribution.Rapid.Filter.Type"));
+            }
+            set
+            {
+                _toolpath.SetParameter("Connections.PointDistribution.Rapid.Filter.Type", ParameterValues.ToParameter(value));
+            }
+        }
+
+        /// <summary>
+        /// Gets and sets the tolerance factor of the rapid link point distribution, above 0 and up to 1.
+        /// </summary>
+        public double RapidPointDistributionToleranceFactor
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.PointDistribution.Rapid.Filter.Factor"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.Filter.Factor", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether the distance between rapid link points is limited.
+        /// </summary>
+        public bool RapidMaxDistanceBetweenPointsActive
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.PointDistribution.Rapid.MaxDistanceBetweenPoints.Active"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.MaxDistanceBetweenPoints.Active", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the maximum distance between rapid link points.
+        /// </summary>
+        public MM RapidMaxDistanceBetweenPoints
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.PointDistribution.Rapid.MaxDistanceBetweenPoints.Value"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.MaxDistanceBetweenPoints.Value", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets whether the tool axis angle between rapid link points is limited.
+        /// </summary>
+        public bool RapidMaxAngleBetweenPointsActive
+        {
+            get { return _toolpath.GetParameterBooleanValue("Connections.PointDistribution.Rapid.MaxAngleBetweenPoints.Active"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.MaxAngleBetweenPoints.Active", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the maximum tool axis angle between rapid link points.
+        /// </summary>
+        public Degree RapidMaxAngleBetweenPoints
+        {
+            get { return _toolpath.GetParameterDoubleValue("Connections.PointDistribution.Rapid.MaxAngleBetweenPoints.Value"); }
+            set { _toolpath.SetParameter("Connections.PointDistribution.Rapid.MaxAngleBetweenPoints.Value", value); }
+        }
+
+        /// <summary>
+        /// Gets the parameter path of a link choice.
+        /// </summary>
+        /// <param name="linkIndex">The link choice, 0 to 4.</param>
+        /// <returns>The path, such as "Connections.Link[0]".</returns>
+        private static string LinkPath(int linkIndex)
+        {
+            if (linkIndex < 0 || linkIndex > 4)
+            {
+                throw new ArgumentOutOfRangeException("linkIndex", "A link choice is 0 to 4.");
+            }
+            return "Connections.Link[" + linkIndex + "]";
+        }
+
+        /// <summary>
         /// Get property name prefixed with the instance <see cref="LeadTypes"/> nam
         /// e
         /// </summary>

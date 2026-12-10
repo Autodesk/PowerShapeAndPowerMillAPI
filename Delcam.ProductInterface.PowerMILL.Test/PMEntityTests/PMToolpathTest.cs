@@ -667,6 +667,136 @@ namespace Autodesk.ProductInterface.PowerMILLTest
             Assert.IsTrue(true);            
         }
 
+        [Test]
+        public void LeadsAndLinksOptionsTest()
+        {
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var connections = _powerMill.ActiveProject.Toolpaths.First().Connections;
+
+            foreach (var on in new[] {true, false})
+            {
+                connections.TrimSegmentsToFitLeads = on;
+                connections.StaggerStartPoints = on;
+                connections.SeparateFirstLeadIn = on;
+                connections.SeparateLastLeadOut = on;
+                Assert.That(connections.TrimSegmentsToFitLeads, Is.EqualTo(on), "TrimSegmentsToFitLeads");
+                Assert.That(connections.StaggerStartPoints, Is.EqualTo(on), "StaggerStartPoints");
+                Assert.That(connections.SeparateFirstLeadIn, Is.EqualTo(on), "SeparateFirstLeadIn");
+                Assert.That(connections.SeparateLastLeadOut, Is.EqualTo(on), "SeparateLastLeadOut");
+            }
+
+            connections.PlungeDistance = 3.5;
+            connections.SkimDistance = 4.5;
+            connections.RadialClearance = 1.5;
+            Assert.That(connections.PlungeDistance.Value, Is.EqualTo(3.5).Within(TOLERANCE), "PlungeDistance");
+            Assert.That(connections.SkimDistance.Value, Is.EqualTo(4.5).Within(TOLERANCE), "SkimDistance");
+            Assert.That(connections.RadialClearance, Is.EqualTo(1.5).Within(TOLERANCE), "RadialClearance");
+
+            foreach (SkimPlaneTypes plane in Enum.GetValues(typeof(SkimPlaneTypes)))
+            {
+                connections.SkimPlane = plane;
+                Assert.That(connections.SkimPlane, Is.EqualTo(plane), "SkimPlane");
+            }
+        }
+
+        [Test]
+        public void LinkConstraintsTest()
+        {
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var connections = _powerMill.ActiveProject.Toolpaths.First().Connections;
+
+            connections.SetApplyLinkConstraints(0, true);
+            Assert.That(connections.GetApplyLinkConstraints(0), Is.True);
+
+            // Use the first link when the link spans more than 25
+            var first = connections.GetLinkConstraint(0, 0);
+            first.Type = LinkConstraintTypes.Distance;
+            first.Function = ConstraintFunctions.GreaterThan;
+            first.Value = 25;
+
+            // ... and the surface slope is under 30 degrees
+            var second = connections.GetLinkConstraint(0, 1);
+            second.Type = LinkConstraintTypes.SurfaceSlope;
+            second.Function = ConstraintFunctions.LessThan;
+            second.Value = 30;
+
+            Assert.That(first.Type, Is.EqualTo(LinkConstraintTypes.Distance));
+            Assert.That(first.Function, Is.EqualTo(ConstraintFunctions.GreaterThan));
+            Assert.That(first.Value, Is.EqualTo(25).Within(TOLERANCE));
+            Assert.That(second.Type, Is.EqualTo(LinkConstraintTypes.SurfaceSlope));
+            Assert.That(second.Function, Is.EqualTo(ConstraintFunctions.LessThan));
+            Assert.That(second.Value, Is.EqualTo(30).Within(TOLERANCE));
+
+            connections.SetApplyLinkConstraints(0, false);
+            Assert.That(connections.GetApplyLinkConstraints(0), Is.False);
+        }
+
+        [Test]
+        public void RapidPointDistributionTest()
+        {
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var connections = _powerMill.ActiveProject.Toolpaths.First().Connections;
+
+            connections.PointDistributionUseToolpathSettings = false;
+            Assert.That(connections.PointDistributionUseToolpathSettings, Is.False);
+
+            connections.RapidPointDistribution = true;
+            Assert.That(connections.RapidPointDistribution, Is.True);
+            foreach (PointDistributionFilters filter in Enum.GetValues(typeof(PointDistributionFilters)))
+            {
+                connections.RapidPointDistributionFilter = filter;
+                Assert.That(connections.RapidPointDistributionFilter, Is.EqualTo(filter));
+            }
+
+            connections.RapidPointDistributionFilter = PointDistributionFilters.Redistribute;
+            connections.RapidPointDistributionToleranceFactor = 0.3;
+            connections.RapidMaxDistanceBetweenPointsActive = true;
+            connections.RapidMaxDistanceBetweenPoints = 7;
+            connections.RapidMaxAngleBetweenPointsActive = true;
+            connections.RapidMaxAngleBetweenPoints = 2;
+
+            Assert.That(connections.RapidPointDistributionToleranceFactor, Is.EqualTo(0.3).Within(TOLERANCE));
+            Assert.That(connections.RapidMaxDistanceBetweenPointsActive, Is.True);
+            Assert.That(connections.RapidMaxDistanceBetweenPoints.Value, Is.EqualTo(7).Within(TOLERANCE));
+            Assert.That(connections.RapidMaxAngleBetweenPointsActive, Is.True);
+            Assert.That(connections.RapidMaxAngleBetweenPoints.Value, Is.EqualTo(2).Within(TOLERANCE));
+        }
+
+        [Test]
+        public void SafeAreaTest()
+        {
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var toolpath = _powerMill.ActiveProject.Toolpaths.First();
+            toolpath.MakeInvalid();
+            var safeArea = toolpath.SafeArea;
+
+            foreach (SafeAreaTypes type in Enum.GetValues(typeof(SafeAreaTypes)))
+            {
+                safeArea.Type = type;
+                Assert.That(safeArea.Type, Is.EqualTo(type), "Type");
+            }
+            foreach (SafeAreaCoordinateSystems system in Enum.GetValues(typeof(SafeAreaCoordinateSystems)))
+            {
+                safeArea.CoordinateSystem = system;
+                Assert.That(safeArea.CoordinateSystem, Is.EqualTo(system), "CoordinateSystem");
+            }
+            foreach (var from in new[] {SafeAreaMeasureFrom.Block, SafeAreaMeasureFrom.Model, SafeAreaMeasureFrom.BlockModel})
+            {
+                safeArea.MeasureFrom = from;
+                Assert.That(safeArea.MeasureFrom, Is.EqualTo(from), "MeasureFrom");
+            }
+
+            safeArea.Type = SafeAreaTypes.Plane;
+            safeArea.RapidClearance = 12;
+            safeArea.PlungeClearance = 3;
+            safeArea.PlaneDistance = 40;
+            safeArea.PlanePlungeDistance = 20;
+            Assert.That(safeArea.RapidClearance.Value, Is.EqualTo(12).Within(TOLERANCE), "RapidClearance");
+            Assert.That(safeArea.PlungeClearance.Value, Is.EqualTo(3).Within(TOLERANCE), "PlungeClearance");
+            Assert.That(safeArea.PlaneDistance.Value, Is.EqualTo(40).Within(TOLERANCE), "PlaneDistance");
+            Assert.That(safeArea.PlanePlungeDistance.Value, Is.EqualTo(20).Within(TOLERANCE), "PlanePlungeDistance");
+        }
+
         #endregion
     }
 }
