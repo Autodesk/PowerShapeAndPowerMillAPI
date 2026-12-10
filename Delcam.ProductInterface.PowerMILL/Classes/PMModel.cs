@@ -8,6 +8,7 @@
 // **********************************************************************
 
 using System;
+using System.Globalization;
 using System.Linq;
 using Autodesk.Geometry;
 
@@ -239,6 +240,34 @@ namespace Autodesk.ProductInterface.PowerMILL
         public void InvertSelection()
         {
             PowerMill.DoCommand("EDIT MODEL \"" + Name + "\" SELECT INVERT ALL");
+        }
+
+        /// <summary>
+        /// Reverses the selected surfaces of the model.
+        /// </summary>
+        public void ReverseSelected()
+        {
+            PowerMill.DoCommand("EDIT MODEL \"" + Name + "\" REVERSE");
+        }
+
+        /// <summary>
+        /// Selects the reversed surfaces of the model that are visible in the current view.
+        /// </summary>
+        public void SelectVisibleReversed()
+        {
+            PowerMill.DoCommand("EDIT MODEL \"" + Name + "\" SELECT INSIDE");
+        }
+
+        /// <summary>
+        /// Gets the number of selected surfaces of the model.
+        /// </summary>
+        public int SelectedSurfacesCount
+        {
+            get
+            {
+                return Convert.ToInt32(PowerMill.GetPowerMillParameter("number_selected('model', \"" + Name + "\")"),
+                                       CultureInfo.InvariantCulture);
+            }
         }
 
         /// <summary>

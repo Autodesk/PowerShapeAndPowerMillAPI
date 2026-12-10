@@ -8,6 +8,7 @@
 // **********************************************************************
 
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading;
 using Autodesk.FileSystem;
 using Autodesk.Geometry;
@@ -205,6 +206,59 @@ namespace Autodesk.ProductInterface.PowerMILL
         public void DeleteSelectedSurfaces()
         {
             _powerMILL.DoCommand("DELETE MODEL SELECTED");
+        }
+
+        /// <summary>
+        /// Selects all the surfaces of all the models.
+        /// </summary>
+        public void SelectAll()
+        {
+            _powerMILL.DoCommand("EDIT MODEL ALL SELECT ALL");
+        }
+
+        /// <summary>
+        /// Deselects all the surfaces of all the models.
+        /// </summary>
+        public void DeselectAll()
+        {
+            _powerMILL.DoCommand("EDIT MODEL ALL DESELECT ALL");
+        }
+
+        /// <summary>
+        /// Selects the surfaces of all the models that have the specified colour. The new selection replaces the
+        /// current one.
+        /// </summary>
+        /// <param name="red">The red component, 0 to 255.</param>
+        /// <param name="green">The green component, 0 to 255.</param>
+        /// <param name="blue">The blue component, 0 to 255.</param>
+        public void SelectByColour(byte red, byte green, byte blue)
+        {
+            // The colour filter of the model Selection form selects the matching surfaces. The selection stays
+            // after the filter is cleared and the form is closed.
+            _powerMILL.DoCommand("EDIT SELECTION SMART NO FORM MODELSELECT",
+                                 string.Format(CultureInfo.InvariantCulture,
+                                               "EDIT SELECTION MODEL FILTER \"{0},{1},{2}\"",
+                                               red,
+                                               green,
+                                               blue),
+                                 "EDIT SELECTION MODEL DELETE",
+                                 "FORM CANCEL MODELSELECT");
+        }
+
+        /// <summary>
+        /// Selects the reversed surfaces of all the models that are visible in the current view.
+        /// </summary>
+        public void SelectVisibleReversed()
+        {
+            _powerMILL.DoCommand("EDIT MODEL ALL SELECT INSIDE");
+        }
+
+        /// <summary>
+        /// Reverses the selected surfaces of all the models.
+        /// </summary>
+        public void ReverseSelected()
+        {
+            _powerMILL.DoCommand("EDIT MODEL ALL REVERSE");
         }
 
         /// <summary>
