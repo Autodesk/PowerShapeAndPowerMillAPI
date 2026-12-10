@@ -111,6 +111,7 @@
     <Compile Include="Classes\Tool\PMToolGroovingTurning.cs" />
     <Compile Include="Classes\Tool\PMToolProfilingTurning.cs" />
     <Compile Include="Enums\BoundaryBooleanTypes.cs" />
+    <Compile Include="Enums\FolderTypes.cs" />
     <Compile Include="Enums\DefaultLinkTypes.cs" />
     <Compile Include="Enums\MoveDirection.cs" />
     <Compile Include="Classes\PMConnections.cs" />
@@ -129,6 +130,7 @@
     <Compile Include="Classes\PMEntity.cs" />
     <Compile Include="Classes\PMEntityFactory.cs" />
     <Compile Include="Classes\PMFeatureSet.cs" />
+    <Compile Include="Classes\PMFolders.cs" />
     <Compile Include="Classes\PMFeatureSetsCollection.cs" />
     <Compile Include="Classes\PMGroup.cs" />
     <Compile Include="Classes\PMGroupsCollection.cs" />
