@@ -9,6 +9,7 @@
 
 using System;
 using Autodesk.Geometry;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -49,7 +50,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("tool", Name, "drillangle").Trim());
+                            PowerMill.GetPowerMillEntityParameter("tool", Name, "drillangle").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
         }

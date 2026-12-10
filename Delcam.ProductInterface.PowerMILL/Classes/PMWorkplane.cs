@@ -7,6 +7,7 @@
 // *  in either electronic or hard copy form.                           *
 // **********************************************************************
 
+using System.Globalization;
 using System;
 
 namespace Autodesk.ProductInterface.PowerMILL
@@ -59,11 +60,11 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     new Geometry.Point(
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.x").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.x").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.y").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.y").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.z").Trim())
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "origin.z").Trim(), CultureInfo.InvariantCulture)
                         );
             }
         }
@@ -78,11 +79,11 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     new Geometry.Vector(
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.x").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.x").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.y").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.y").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.z").Trim())
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Xaxis.z").Trim(), CultureInfo.InvariantCulture)
                         );
             }
         }
@@ -97,11 +98,11 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     new Geometry.Vector(
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.x").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.x").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.y").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.y").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.z").Trim())
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Yaxis.z").Trim(), CultureInfo.InvariantCulture)
                         );
             }
         }
@@ -116,11 +117,11 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     new Geometry.Vector(
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.x").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.x").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.y").Trim()),
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.y").Trim(), CultureInfo.InvariantCulture),
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.z").Trim())
+                            PowerMill.GetPowerMillEntityParameter("workplane", Name, "Zaxis.z").Trim(), CultureInfo.InvariantCulture)
                         );
             }
         }

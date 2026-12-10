@@ -9,7 +9,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
 using Autodesk.Geometry;
 using Autodesk.ProductInterface.PowerMILL;
 using Autodesk.ProductInterface.PowerMILLTest.Files;
@@ -70,6 +72,27 @@ namespace Autodesk.ProductInterface.PowerMILLTest
             toolpath.MakeInvalid();
             toolpath.Tolerance = 0.2;
             Assert.That(toolpath.Tolerance, Is.EqualTo((MM)0.2));
+        }
+
+        [Test]
+        public void ToleranceWithCommaDecimalSeparatorTest()
+        {
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var toolpath = _powerMill.ActiveProject.Toolpaths.First();
+            var originalCulture = Thread.CurrentThread.CurrentCulture;
+            try
+            {
+                // Italian uses a comma as the decimal separator
+                Thread.CurrentThread.CurrentCulture = new CultureInfo("it-IT");
+                Assert.That(toolpath.Tolerance, Is.EqualTo((MM)0.1));
+                toolpath.MakeInvalid();
+                toolpath.Tolerance = 0.2;
+                Assert.That(toolpath.Tolerance, Is.EqualTo((MM)0.2));
+            }
+            finally
+            {
+                Thread.CurrentThread.CurrentCulture = originalCulture;
+            }
         }
 
         [Test]
