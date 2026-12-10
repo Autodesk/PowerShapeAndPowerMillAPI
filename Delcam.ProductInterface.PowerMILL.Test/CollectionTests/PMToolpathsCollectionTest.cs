@@ -249,6 +249,17 @@ namespace Autodesk.ProductInterface.PowerMILLTest.CollectionTests
         }
 
         [Test]
+        public void SetDrillingCycleTypeTest()
+        {
+            var toolpath = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            foreach (DrillCycleTypes cycleType in Enum.GetValues(typeof(DrillCycleTypes)))
+            {
+                toolpath.CycleType = cycleType;
+                Assert.AreEqual(cycleType, toolpath.CycleType, "Cycle type was not set on the toolpath");
+            }
+        }
+
+        [Test]
         public void CreateExternalThreadDrillingToolpathTest()
         {
             if (_powerMILL.Version.Major > PMEntity.POWER_MILL_2016.Major)
