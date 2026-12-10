@@ -341,6 +341,9 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// <exception cref="ApplicationException">Scaling operation not completed correctly.</exception>
         public void Scale(double offsetX, double offsetY, double offsetZ, Point scaleOrigin = null)
         {
+            // Select the curve, so the scale applies to it
+            AddToSelection(true);
+
             // Open dialog
             _powerSHAPE.DoCommand("EDIT SCALE");
             _powerSHAPE.DoCommand("NOKEEP");

@@ -563,6 +563,15 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
         }
 
         /// <summary>
+        /// A test for Scale when another entity is selected
+        /// </summary>
+        [Test]
+        public void ScaleCurveDoesNotScaleSelectedEntityTest()
+        {
+            ScaleDoesNotScaleSelectedEntityTest(TestFiles.SINGLE_CURVE);
+        }
+
+        /// <summary>
         /// A test for ProjectOntoSurface
         /// </summary>
         [Test]

@@ -467,6 +467,30 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
             Assert.AreEqual(expectedStartPoint, newCurve.StartPoint, "Arc was not scaled correctly");
         }
 
+        /// <summary>
+        /// A test for ScaleToCurve when another entity is selected
+        /// </summary>
+        [Test]
+        public void ScaleToCurveDoesNotScaleSelectedEntityTest()
+        {
+            // Get arc
+            var arc = (PSArc) ImportAndGetEntity(TestFiles.SINGLE_ARC);
+            var expectedStartPoint = arc.StartPoint + new Vector(arc.Centre, arc.StartPoint);
+
+            // Create a line and leave only the line selected
+            var line = _powerSHAPE.ActiveModel.Lines.CreateLine(new Point(1000, 0, 0), new Point(1010, 0, 0));
+            _powerSHAPE.ActiveModel.ClearSelectedItems();
+            line.AddToSelection(true);
+
+            // Scale arc
+            var newCurve = arc.ScaleToCurve(2, 2, 0, arc.Centre);
+
+            // Check that the arc was scaled and the line was not
+            Assert.IsFalse(arc.Exists, "Arc still exists");
+            Assert.AreEqual(expectedStartPoint, newCurve.StartPoint, "Arc was not scaled correctly");
+            Assert.AreEqual(new Point(1010, 0, 0), line.EndPoint, "The selected line was scaled");
+        }
+
         [Test]
         [Ignore("Need to resolve why the cutting code isn't working at the moment")]
         public void CutArcTest()

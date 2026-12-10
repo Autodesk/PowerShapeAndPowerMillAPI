@@ -452,6 +452,33 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
         }
 
         /// <summary>
+        /// Test for Scale when another entity is selected
+        /// </summary>
+        public void ScaleDoesNotScaleSelectedEntityTest(string genericCurveFile)
+        {
+            // Get curve
+            var genericCurve = (PSGenericCurve) ImportAndGetEntity(genericCurveFile);
+
+            //Setup parameters
+            var scaleVector = new Vector(2, 2, 0);
+            var expectedStartPoint = new Point(genericCurve.StartPoint.X * scaleVector.I,
+                                               genericCurve.StartPoint.Y * scaleVector.J,
+                                               genericCurve.StartPoint.Z * scaleVector.K);
+
+            // Create a line and leave only the line selected
+            var line = _powerSHAPE.ActiveModel.Lines.CreateLine(new Point(1000, 0, 0), new Point(1010, 0, 0));
+            _powerSHAPE.ActiveModel.ClearSelectedItems();
+            line.AddToSelection(true);
+
+            // Scale curve
+            genericCurve.Scale(scaleVector.I.Value, scaleVector.J.Value, scaleVector.K.Value, new Point());
+
+            // Check that the curve was scaled and the line was not
+            Assert.AreEqual(expectedStartPoint, genericCurve.StartPoint, "Curve was not scaled correctly");
+            Assert.AreEqual(new Point(1010, 0, 0), line.EndPoint, "The selected line was scaled");
+        }
+
+        /// <summary>
         /// Test for ProjectOntoSurface
         /// </summary>
         public void ProjectOntoSurfaceTest(
