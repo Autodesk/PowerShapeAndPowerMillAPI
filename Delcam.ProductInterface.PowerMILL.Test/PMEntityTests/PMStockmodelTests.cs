@@ -180,6 +180,19 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
             Assert.That(testStockModel.Workplane.Name, Is.EqualTo("charlie"));
         }
 
+        [Test]
+        public void WorkplaneWithCapitalLettersTest()
+        {
+            // Create Test environment
+            _powerMill.LoadProject(TestFiles.SimplePmProject1);
+            PMStockModel testStockModel = _powerMill.ActiveProject.StockModels.CreateStockmodel("Test stockmodel 1");
+            PMWorkplane newWorkplane = _powerMill.ActiveProject.Workplanes.GetByName("charlie");
+            newWorkplane.Name = "Charlie_Upper";
+            //Set test
+            testStockModel.Workplane = newWorkplane;
+            Assert.That(testStockModel.Workplane.Name, Is.EqualTo("Charlie_Upper"));
+        }
+
         #endregion
 
     }

@@ -256,15 +256,16 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         /// <param name="paramter">Parameter qualified name</param>
         /// <param name="value">a string value for the parameter</param>
+        /// <param name="toLowerCase">Sends the value in lower case. Pass false for entity names, which keep their case.</param>
         /// <returns>Not all parameters return a value after edit</returns>
-        internal string SetParameter(string paramter, string value)
+        internal string SetParameter(string paramter, string value, bool toLowerCase = true)
         {
             var result = PowerMill.DoCommandEx(
                                       string.Format(Resources.SetParameterStringValue,
                                                     Identifier,
                                                     Name,
                                                     paramter,
-                                                    value.ToLowerInvariant()))
+                                                    toLowerCase ? value.ToLowerInvariant() : value))
                                   .ToString();
             ValidateOutput(result, paramter);
             return result;
