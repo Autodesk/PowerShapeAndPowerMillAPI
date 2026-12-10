@@ -274,6 +274,20 @@ namespace Autodesk.ProductInterface.PowerMILLTest.CollectionTests
         }
 
         [Test]
+        public void CreateEmptyBoundaryAfterOtherBoundaryTypeTest()
+        {
+            // Make a block boundary the last boundary type created
+            _powerMill.LoadProject(TestFiles.SimplePmProject1);
+            _powerMill.ActiveProject.CreateBlock("cowling", 0);
+            Assert.IsNotNull(_powerMill.ActiveProject.Boundaries.CreateBlockBoundary());
+
+            var boundary = _powerMill.ActiveProject.Boundaries.CreateEmptyBoundary();
+
+            Assert.That(boundary, Is.InstanceOf<PMBoundaryUserDefined>());
+            Assert.That(_powerMill.GetPowerMillEntityParameter("boundary", boundary.Name, "Type").Trim(), Is.EqualTo("user"));
+        }
+
+        [Test]
         public void GetNewEntityNameTest()
         {
             //No entity exists, should return "1" and "NewName"

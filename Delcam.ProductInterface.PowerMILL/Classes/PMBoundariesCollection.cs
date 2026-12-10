@@ -67,7 +67,8 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <returns>The new PMBoundary.</returns>
         public PMBoundary CreateEmptyBoundary()
         {
-            _powerMILL.DoCommand(CREATE_BOUNDARY);
+            // CREATE BOUNDARY ; alone repeats the last boundary type created, so ask for a user defined one
+            _powerMILL.DoCommand(CREATE_BOUNDARY + " SKETCH FORM BOUNDARY", "EDIT BOUNDARY ; ACCEPT BOUNDARY ACCEPT");
 
             var newBoundary = (PMBoundary) _powerMILL.ActiveProject.CreatedItems(typeof(PMBoundary)).Last();
             Add(newBoundary);
