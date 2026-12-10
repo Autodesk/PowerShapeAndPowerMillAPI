@@ -52,7 +52,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "tipradius").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS " + value, "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS " + value, "TOOL ACCEPT"); }
         }
 
         #endregion

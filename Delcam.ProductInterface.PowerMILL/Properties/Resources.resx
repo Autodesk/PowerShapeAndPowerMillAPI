@@ -358,10 +358,10 @@
     <value>segment_incr</value>
   </data>
   <data name="SetParameterNumaricValue" xml:space="preserve">
-    <value>EDIT PAR "ENTITY('{0}', '{1}').{2}" {3}</value>
+    <value>EDIT PAR NOQUERY "ENTITY('{0}', '{1}').{2}" {3}</value>
   </data>
   <data name="SetParameterStringValue" xml:space="preserve">
-    <value>EDIT PAR "ENTITY('{0}', '{1}').{2}" '{3}'</value>
+    <value>EDIT PAR NOQUERY "ENTITY('{0}', '{1}').{2}" '{3}'</value>
   </data>
   <data name="LinkTypes" xml:space="preserve">
     <value>Type</value>

@@ -52,7 +52,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "tipradius").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "taperangle").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "taperheight").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERHEIGHT \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERHEIGHT \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         public MM TaperDiameter
         {
             get { return (Diameter / 2.0 - TaperHeight * Math.Tan(((Radian) TaperAngle).Value)) * 2.0; }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERDIAMETER \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERDIAMETER \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         #endregion

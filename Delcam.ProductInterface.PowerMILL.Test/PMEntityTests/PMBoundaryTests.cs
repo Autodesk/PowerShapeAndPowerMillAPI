@@ -235,6 +235,35 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
             Assert.IsTrue(bEmpty.BoundingBox != null);
         }
 
+        [Test]
+        public void FlatBoundaryUsedByCalculatedToolpathTest()
+        {
+            // A boundary that a calculated toolpath uses makes PowerMill ask before unlocking it
+            _powerMILL.LoadProject(TestFiles.BasicToolpath);
+            _powerMILL.ActiveProject.CreateBlock(_powerMILL.ActiveProject.Models[0].Name, 0);
+            var block = _powerMILL.ActiveProject.GetBlockLimits();
+            var boundary = _powerMILL.ActiveProject.Boundaries.CreateBoundary(new Geometry.Polyline(
+                new System.Collections.Generic.List<Geometry.Point>
+                {
+                    new Geometry.Point(block.MinX, block.MinY, block.MaxZ),
+                    new Geometry.Point(block.MaxX, block.MinY, block.MaxZ),
+                    new Geometry.Point(block.MaxX, block.MaxY, block.MaxZ),
+                    new Geometry.Point(block.MinX, block.MaxY, block.MaxZ),
+                    new Geometry.Point(block.MinX, block.MinY, block.MaxZ)
+                }));
+            boundary.IsActive = true;
+            var toolpath = _powerMILL.ActiveProject.Toolpaths.CreateRasterFinishingToolpath();
+            toolpath.Calculate();
+            Assert.IsTrue(toolpath.IsCalculated);
+            Assert.That(_powerMILL.GetPowerMillParameter("entity('toolpath', \"" + toolpath.Name + "\").Boundary.Name").Trim(),
+                        Is.EqualTo(boundary.Name));
+
+            boundary.Flat();
+
+            Assert.That(boundary.BoundingBox.MaxZ.Value, Is.EqualTo(0).Within(0.001));
+            Assert.IsFalse(toolpath.IsCalculated);
+        }
+
         #endregion
     }
 }

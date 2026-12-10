@@ -98,6 +98,20 @@ namespace Autodesk.ProductInterface.PowerMILLTest
         }
 
         [Test]
+        public void EditToleranceWhileToolpathIsCalculatedTest()
+        {
+            // The tolerance changes the toolpath, so PowerMill asks before invalidating it unless told not to
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var toolpath = _powerMill.ActiveProject.Toolpaths.First();
+            Assert.IsTrue(toolpath.IsCalculated);
+
+            toolpath.Tolerance = 0.05;
+
+            Assert.That(toolpath.Tolerance.Value, Is.EqualTo(0.05).Within(TOLERANCE));
+            Assert.IsFalse(toolpath.IsCalculated);
+        }
+
+        [Test]
         public void MakeInvalid()
         {
             _powerMill.LoadProject(TestFiles.BasicToolpath);

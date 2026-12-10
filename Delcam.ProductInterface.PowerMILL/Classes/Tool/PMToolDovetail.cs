@@ -51,7 +51,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                             PowerMill.GetPowerMillEntityParameter("tool", Name, "UpperTipRadius").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" UPPER TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" UPPER TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                             PowerMill.GetPowerMillEntityParameter("tool", Name, "tipradius").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                             PowerMill.GetPowerMillEntityParameter("tool", Name, "taperangle").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         #endregion
