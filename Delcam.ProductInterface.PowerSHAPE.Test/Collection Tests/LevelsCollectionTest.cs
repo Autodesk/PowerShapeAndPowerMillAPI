@@ -124,6 +124,24 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
         }
 
         /// <summary>
+        /// A test for Isolate
+        /// </summary>
+        [Test]
+        public void IsolateLevelTest()
+        {
+            // Make sure several levels are active
+            _powerSHAPE.ActiveModel.Levels.ActivateAllLevels();
+
+            // Isolate level 5
+            _powerSHAPE.ActiveModel.Levels.Isolate(_powerSHAPE.ActiveModel.Levels[5]);
+
+            // Check that level 5 is the only active one
+            var activeLevels = _powerSHAPE.ActiveModel.ActiveLevels;
+            Assert.AreEqual(1, activeLevels.Count, activeLevels.Count + " levels are active.");
+            Assert.AreEqual(5, activeLevels[0].Number, "The wrong level is active.");
+        }
+
+        /// <summary>
         /// A test for ReadLevels
         /// </summary>
         [Test]
