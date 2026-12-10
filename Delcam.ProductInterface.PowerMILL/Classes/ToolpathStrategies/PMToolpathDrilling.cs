@@ -96,65 +96,63 @@ namespace Autodesk.ProductInterface.PowerMILL
             }
             set
             {
-                IsActive = true;
-                switch (value)
-                {
-                    case DrillCycleTypes.BreakChip:
-                        PowerMill.DoCommand("EDIT DRILL TYPE BREAK_CHIP");
-                        break;
-                    case DrillCycleTypes.CounterBore:
-                        PowerMill.DoCommand("EDIT DRILL TYPE BORE_2");
-                        break;
-                    case DrillCycleTypes.DeepDrill:
-                        PowerMill.DoCommand("EDIT DRILL TYPE DEEP_DRILL");
-                        break;
-                    case DrillCycleTypes.ExternalThread:
-                        PowerMill.DoCommand("EDIT DRILL TYPE EXT_THREAD EDIT DRILL DEPTH HOLE",
-                                            "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.FineBoring:
-                        PowerMill.DoCommand("EDIT DRILL TYPE FINE", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.Helical:
-                        PowerMill.DoCommand("EDIT DRILL TYPE HELICAL", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.Profile:
-                        PowerMill.DoCommand("EDIT DRILL TYPE CIRCULAR", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.Ream:
-                        PowerMill.DoCommand("EDIT DRILL TYPE BORE_1");
-                        break;
-                    case DrillCycleTypes.RigidTapping:
-                        PowerMill.DoCommand("EDIT DRILL TYPE TAP_2", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.SinglePeck:
-                        PowerMill.DoCommand("EDIT DRILL TYPE DRILL");
-                        break;
-                    case DrillCycleTypes.Tap:
-                        PowerMill.DoCommand("EDIT DRILL TYPE TAP", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.ThreadMill:
-                        PowerMill.DoCommand("EDIT DRILL TYPE THREAD");
-                        break;
-                    case DrillCycleTypes.Bore:
-                        PowerMill.DoCommand("EDIT DRILL TYPE BORE_3");
-                        break;
-                    case DrillCycleTypes.ReverseHelical:
-                        PowerMill.DoCommand("EDIT DRILL TYPE HELICAL_2", "EDIT DRILL CLOCKWISE OFF");
-                        break;
-                    case DrillCycleTypes.HelicalClockwise:
-                        PowerMill.DoCommand("EDIT DRILL TYPE HELICAL", "EDIT DRILL CLOCKWISE ON");
-                        break;
-                    case DrillCycleTypes.ReverseHelicalClockwise:
-                        PowerMill.DoCommand("EDIT DRILL TYPE HELICAL_2", "EDIT DRILL CLOCKWISE ON");
-                        break;
-                    case DrillCycleTypes.ProfileClockwise:
-                        PowerMill.DoCommand("EDIT DRILL TYPE PROFILE", "EDIT DRILL CLOCKWISE ON");
-                        break;
-                    case DrillCycleTypes.TapClockwise:
-                        PowerMill.DoCommand("EDIT DRILL TYPE TAP", "EDIT DRILL CLOCKWISE ON");
-                        break;
-                }
+                // Write the drill type to this toolpath. EDIT DRILL commands only reach the toolpath form,
+                // so without the form open they changed the next toolpath created instead.
+                SetParameter("Drill.Type", DrillTypeParameterValue(value));
+            }
+        }
+
+        #endregion
+
+        #region Operations
+
+        /// <summary>
+        /// Gets the Drill.Type parameter value of a cycle type.
+        /// </summary>
+        /// <param name="cycleType">The cycle type.</param>
+        /// <returns>The value PowerMill uses for the cycle type.</returns>
+        private static string DrillTypeParameterValue(DrillCycleTypes cycleType)
+        {
+            switch (cycleType)
+            {
+                case DrillCycleTypes.BreakChip:
+                    return "break_chip";
+                case DrillCycleTypes.CounterBore:
+                    return "bore_2";
+                case DrillCycleTypes.DeepDrill:
+                    return "deep_drill";
+                case DrillCycleTypes.ExternalThread:
+                    return "external_thread";
+                case DrillCycleTypes.FineBoring:
+                    return "fine";
+                case DrillCycleTypes.Helical:
+                    return "helical";
+                case DrillCycleTypes.Profile:
+                    return "profile";
+                case DrillCycleTypes.Ream:
+                    return "bore_1";
+                case DrillCycleTypes.RigidTapping:
+                    return "tap_2";
+                case DrillCycleTypes.SinglePeck:
+                    return "single_peck";
+                case DrillCycleTypes.Tap:
+                    return "tap";
+                case DrillCycleTypes.ThreadMill:
+                    return "thread_mill";
+                case DrillCycleTypes.Bore:
+                    return "bore_3";
+                case DrillCycleTypes.ReverseHelical:
+                    return "heli_2";
+                case DrillCycleTypes.HelicalClockwise:
+                    return "heli_cw";
+                case DrillCycleTypes.ReverseHelicalClockwise:
+                    return "heli_2_cw";
+                case DrillCycleTypes.ProfileClockwise:
+                    return "profile_cw";
+                case DrillCycleTypes.TapClockwise:
+                    return "tap_cw";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(cycleType), cycleType, "Unsupported cycle type");
             }
         }
 
