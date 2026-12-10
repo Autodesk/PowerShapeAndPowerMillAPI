@@ -228,6 +228,45 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
             Assert.IsTrue(true);
         }
 
+        [Test]
+        public void CutterCompensationTest()
+        {
+            var first = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            var second = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            var ncProgram = _powerMILL.ActiveProject.NCPrograms.CreateNCProgram("CutterCompensation");
+            ncProgram.AddToolpath(first.Name);
+            ncProgram.AddToolpath(second.Name);
+
+            // Each toolpath keeps its own compensation
+            ncProgram.SetCutterCompensation(first.Name, CutterCompensations.Left);
+            ncProgram.SetCutterCompensation(second.Name, CutterCompensations.Right);
+            Assert.That(ncProgram.GetCutterCompensation(first.Name), Is.EqualTo(CutterCompensations.Left));
+            Assert.That(ncProgram.GetCutterCompensation(second.Name), Is.EqualTo(CutterCompensations.Right));
+
+            // Every value can be set and read back
+            foreach (CutterCompensations compensation in Enum.GetValues(typeof(CutterCompensations)))
+            {
+                ncProgram.SetCutterCompensation(second.Name, compensation);
+                Assert.That(ncProgram.GetCutterCompensation(second.Name), Is.EqualTo(compensation));
+            }
+        }
+
+        [Test]
+        public void CutterCompensationNumberTest()
+        {
+            var first = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            var second = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            var ncProgram = _powerMILL.ActiveProject.NCPrograms.CreateNCProgram("CutterCompensationNumber");
+            ncProgram.AddToolpath(first.Name);
+            ncProgram.AddToolpath(second.Name);
+
+            ncProgram.SetCutterCompensationNumber(first.Name, 5);
+            ncProgram.SetCutterCompensationNumber(second.Name, 17);
+
+            Assert.That(ncProgram.GetCutterCompensationNumber(first.Name), Is.EqualTo(5));
+            Assert.That(ncProgram.GetCutterCompensationNumber(second.Name), Is.EqualTo(17));
+        }
+
         #endregion
     }
 }

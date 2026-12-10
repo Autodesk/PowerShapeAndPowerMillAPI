@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Xml;
 
 namespace Autodesk.ProductInterface.PowerMILL
@@ -245,6 +246,106 @@ namespace Autodesk.ProductInterface.PowerMILL
         public void RemoveToolpath(string toolpathName)
         {
             PowerMill.DoCommand("EDIT NCPROGRAM \"" + Name + "\" TOOLPATH \"" + toolpathName + "\" DELETE");
+        }
+
+        /// <summary>
+        /// Gets the cutter radius compensation the NC program outputs for one of its toolpaths.
+        /// </summary>
+        /// <param name="toolpathName">The name of a toolpath in the NC program.</param>
+        /// <returns>The compensation.</returns>
+        public CutterCompensations GetCutterCompensation(string toolpathName)
+        {
+            var value = PowerMill.GetPowerMillParameter(ToolpathItem(toolpathName) + ".CutterRadiusCompensation.Type.Value")
+                                 .Trim();
+            switch (value)
+            {
+                case "none":
+                    return CutterCompensations.None;
+                case "left":
+                    return CutterCompensations.Left;
+                case "right":
+                    return CutterCompensations.Right;
+                case "automatic":
+                    return CutterCompensations.Automatic;
+                case "vector":
+                    return CutterCompensations.Vector;
+                case "autotp":
+                    return CutterCompensations.FromToolpath;
+                default:
+                    throw new Exception("Unsupported cutter compensation - " + value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the cutter radius compensation the NC program outputs for one of its toolpaths.
+        /// </summary>
+        /// <param name="toolpathName">The name of a toolpath in the NC program.</param>
+        /// <param name="compensation">The compensation.</param>
+        public void SetCutterCompensation(string toolpathName, CutterCompensations compensation)
+        {
+            string word;
+            switch (compensation)
+            {
+                case CutterCompensations.None:
+                    word = "NONE";
+                    break;
+                case CutterCompensations.Left:
+                    word = "LEFT";
+                    break;
+                case CutterCompensations.Right:
+                    word = "RIGHT";
+                    break;
+                case CutterCompensations.Automatic:
+                    word = "AUTOMATIC";
+                    break;
+                case CutterCompensations.Vector:
+                    word = "VECTOR";
+                    break;
+                case CutterCompensations.FromToolpath:
+                    word = "AUTOMATICTP";
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException("compensation");
+            }
+
+            // The toolpath is named: "ITEM n COMPONENT 0" does not select the n'th item
+            PowerMill.DoCommand("EDIT NCPROGRAM \"" + Name + "\" TOOLPATH \"" + toolpathName + "\" COMP_CODE " + word);
+        }
+
+        /// <summary>
+        /// Gets the cutter radius compensation (offset register) number the NC program outputs for one of its toolpaths.
+        /// </summary>
+        /// <param name="toolpathName">The name of a toolpath in the NC program.</param>
+        /// <returns>The compensation number.</returns>
+        public int GetCutterCompensationNumber(string toolpathName)
+        {
+            return Convert.ToInt32(
+                PowerMill.GetPowerMillParameter(ToolpathItem(toolpathName) + ".CutterRadiusCompensation.Number.Value").Trim(),
+                CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// Sets the cutter radius compensation (offset register) number the NC program outputs for one of its toolpaths.
+        /// </summary>
+        /// <param name="toolpathName">The name of a toolpath in the NC program.</param>
+        /// <param name="number">The compensation number.</param>
+        public void SetCutterCompensationNumber(string toolpathName, int number)
+        {
+            PowerMill.DoCommand(string.Format(CultureInfo.InvariantCulture,
+                                              "EDIT NCPROGRAM \"{0}\" TOOLPATH \"{1}\" RADIUSCOMP NUMBER {2}",
+                                              Name,
+                                              toolpathName,
+                                              number));
+        }
+
+        /// <summary>
+        /// Gets the expression of the NC program item that holds a toolpath (its first occurrence).
+        /// </summary>
+        /// <param name="toolpathName">The name of a toolpath in the NC program.</param>
+        /// <returns>The expression.</returns>
+        private string ToolpathItem(string toolpathName)
+        {
+            return "filter(components(entity('ncprogram', \"" + Name + "\")), \"Name == '" + toolpathName + "'\")[0]";
         }
 
         /// <summary>
