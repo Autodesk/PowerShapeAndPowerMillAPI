@@ -889,6 +889,51 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
         }
 
         /// <summary>
+        /// A test for the colour of a material
+        /// </summary>
+        [Test]
+        public void MaterialColourTest()
+        {
+            // Materials are written to PowerShape's material table. Done with form updates and dialogs off,
+            // closing the models afterwards fails and PowerShape can no longer create models.
+            _powerSHAPE.FormUpdateOn();
+            _powerSHAPE.DialogsOn();
+
+            var material = _powerSHAPE.ActiveModel.Materials.CreateMaterial("ColourTestMaterial", 50, 10, 0, 20, 200, 100, 50);
+            try
+            {
+                Assert.AreEqual(200, material.ColourR, "Red is not correct");
+                Assert.AreEqual(100, material.ColourG, "Green is not correct");
+                Assert.AreEqual(50, material.ColourB, "Blue is not correct");
+            }
+            finally
+            {
+                _powerSHAPE.ActiveModel.Materials.Remove(material);
+            }
+        }
+
+        /// <summary>
+        /// A test for Refresh when a material has been deleted in PowerShape
+        /// </summary>
+        [Test]
+        public void RefreshAfterDeletingMaterialInPowerShape()
+        {
+            // Materials are written to PowerShape's material table. Done with form updates and dialogs off,
+            // closing the models afterwards fails and PowerShape can no longer create models.
+            _powerSHAPE.FormUpdateOn();
+            _powerSHAPE.DialogsOn();
+
+            var material = _powerSHAPE.ActiveModel.Materials.CreateMaterial("RefreshTestMaterial", 50, 10, 0, 20, 200, 100, 50);
+
+            // Delete the material in PowerShape, outside the API
+            _powerSHAPE.Execute("FORMAT MATERIAL", "CUSTOM", "SELECT RefreshTestMaterial", "DELETE", "APPLY", "ACCEPT");
+
+            _powerSHAPE.ActiveModel.Refresh();
+
+            Assert.IsFalse(_powerSHAPE.ActiveModel.Materials.Contains(material), "Deleted material is still in the collection");
+        }
+
+        /// <summary>
         /// A test for Meshes
         /// </summary>
         [Test]

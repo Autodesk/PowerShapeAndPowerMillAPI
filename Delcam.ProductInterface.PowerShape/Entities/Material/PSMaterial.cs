@@ -156,7 +156,7 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// <value>The red colour of the material.</value>
         public byte ColourR
         {
-            get { return (byte) _powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.R"); }
+            get { return ToByteColour(_powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.R")); }
 
             set { _powerSHAPE.DoCommand("FORMAT MATERIAL", "CUSTOM", "SELECT " + _name, "Red255 " + value, "APPLY", "ACCEPT"); }
         }
@@ -168,7 +168,7 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// <value>The green colour of the material..</value>
         public byte ColourG
         {
-            get { return (byte) _powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.G"); }
+            get { return ToByteColour(_powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.G")); }
 
             set { _powerSHAPE.DoCommand("FORMAT MATERIAL", "CUSTOM", "SELECT " + _name, "Green255 " + value, "APPLY", "ACCEPT"); }
         }
@@ -180,7 +180,7 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// <value>The blue colour of the material.</value>
         public byte ColourB
         {
-            get { return (byte) _powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.B"); }
+            get { return ToByteColour(_powerSHAPE.DoCommandEx("MATERIAL['" + Name + "'].COLOR.B")); }
 
             set { _powerSHAPE.DoCommand("FORMAT MATERIAL", "CUSTOM", "SELECT " + _name, "Blue255 " + value, "APPLY", "ACCEPT"); }
         }
@@ -194,11 +194,16 @@ namespace Autodesk.ProductInterface.PowerSHAPE
         /// </summary>
         internal bool Exists()
         {
-            if (ColourB == null)
-            {
-                return false;
-            }
-            return true;
+            return _powerSHAPE.ReadBoolValue("MATERIAL['" + Name + "'].EXISTS");
+        }
+
+        /// <summary>
+        /// Converts a colour component, which PowerShape gives between 0 and 1, to a value between 0 and 255.
+        /// </summary>
+        /// <param name="value">The colour component read from PowerShape.</param>
+        private static byte ToByteColour(object value)
+        {
+            return (byte) System.Math.Round(System.Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture) * 255);
         }
 
         /// <summary>
