@@ -64,6 +64,22 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
         #region Properties tests
 
         [Test]
+        public void EditDiameterOfToolUsedByCalculatedToolpathTest()
+        {
+            // Editing a tool that a calculated toolpath uses makes PowerMill ask before unlocking it
+            _powerMill.CloseProject();
+            _powerMill.LoadProject(TestFiles.BasicToolpath);
+            var toolpath = _powerMill.ActiveProject.Toolpaths[0];
+            var tool = _powerMill.ActiveProject.Tools[0];
+            Assert.IsTrue(toolpath.IsCalculated);
+
+            tool.Diameter = 8;
+
+            Assert.That(tool.Diameter.Value, Is.EqualTo(8).Within(TOLERANCE));
+            Assert.IsFalse(toolpath.IsCalculated);
+        }
+
+        [Test]
         public void NameTest()
         {
             var tool = _powerMill.ActiveProject.Tools[0];

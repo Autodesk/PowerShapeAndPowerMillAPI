@@ -853,7 +853,7 @@ namespace Autodesk.ProductInterface.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to EDIT PAR &quot;ENTITY(&apos;{0}&apos;, &apos;{1}&apos;).{2}&quot; {3}.
+        ///   Looks up a localized string similar to EDIT PAR NOQUERY &quot;ENTITY(&apos;{0}&apos;, &apos;{1}&apos;).{2}&quot; {3}.
         /// </summary>
         internal static string SetParameterNumaricValue {
             get {
@@ -862,7 +862,7 @@ namespace Autodesk.ProductInterface.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to EDIT PAR &quot;ENTITY(&apos;{0}&apos;, &apos;{1}&apos;).{2}&quot; &apos;{3}&apos;.
+        ///   Looks up a localized string similar to EDIT PAR NOQUERY &quot;ENTITY(&apos;{0}&apos;, &apos;{1}&apos;).{2}&quot; &apos;{3}&apos;.
         /// </summary>
         internal static string SetParameterStringValue {
             get {

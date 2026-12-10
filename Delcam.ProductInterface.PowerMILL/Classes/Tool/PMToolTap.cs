@@ -52,6 +52,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 {
                     throw new Exception("Pitch is not a valid property for Tapping tools before PowerMILL 2015");
                 }
+                Unlock();
                 PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAP_PITCH \"" + value + "\"", "TOOL ACCEPT");
             }
         }

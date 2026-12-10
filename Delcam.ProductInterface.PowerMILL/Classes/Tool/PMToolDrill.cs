@@ -51,7 +51,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                             PowerMill.GetPowerMillEntityParameter("tool", Name, "drillangle").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TAPERANGLE \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         #endregion

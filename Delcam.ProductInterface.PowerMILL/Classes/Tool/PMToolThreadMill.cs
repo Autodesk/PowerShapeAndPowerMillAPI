@@ -51,7 +51,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     Convert.ToDouble(PowerMill.GetPowerMillEntityParameter("tool", Name, "pitch").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" PITCH \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" PITCH \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         #endregion

@@ -252,6 +252,16 @@ namespace Autodesk.ProductInterface.PowerMILL
         }
 
         /// <summary>
+        /// Unlocks the entity without asking. Editing an entity that calculated toolpaths use (a tool, a boundary)
+        /// otherwise opens PowerMill's "will invalidate all its references" question, which blocks the automation
+        /// call until someone answers it. Those toolpaths become uncalculated, as when the question is answered Yes.
+        /// </summary>
+        internal void Unlock()
+        {
+            PowerMill.DoCommand("UNLOCK " + Identifier + " \"" + Name + "\" NOQUERY");
+        }
+
+        /// <summary>
         /// Set a parameter value
         /// </summary>
         /// <param name="paramter">Parameter qualified name</param>

@@ -70,7 +70,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "length").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" LENGTH \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" LENGTH \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToInt32(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "number").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" NUMBER " + value, "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" NUMBER " + value, "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToInt32(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "flutes").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" NUM_FLUTES \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" NUM_FLUTES \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "diameter").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" DIAMETER \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" DIAMETER \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     Convert.ToDouble(
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "overhang").Trim());
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" OVERHANG " + value, "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" OVERHANG " + value, "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                         PowerMill.GetPowerMillEntityParameter("tool", Name, "description").Trim();
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" DESCRIPTION \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" DESCRIPTION \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 return
                     PowerMill.GetPowerMillEntityParameter("tool", Name, "holdername").Trim();
             }
-            set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" HOLDER_NAME \"" + value + "\"", "TOOL ACCEPT"); }
+            set { Unlock(); PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" HOLDER_NAME \"" + value + "\"", "TOOL ACCEPT"); }
         }
 
         /// <summary>
@@ -214,6 +214,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                         coolantValue = "BOTH";
                         break;
                 }
+                Unlock();
                 PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" COOLANT " + coolantValue, "TOOL ACCEPT");
             }
         }

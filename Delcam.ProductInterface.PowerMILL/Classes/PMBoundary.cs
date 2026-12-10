@@ -70,6 +70,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <param name="toolpath">The toolpath to insert into this Boundary.</param>
         public void InsertToolpath(PMToolpath toolpath)
         {
+            Unlock();
             PowerMill.DoCommand("EDIT BOUNDARY \"" + Name + "\" INSERT TOOLPATH \"" + toolpath.Name + "\"");
         }
 
@@ -79,6 +80,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <param name="file">The file to insert into this Boundary.</param>
         public void InsertFile(File file)
         {
+            Unlock();
             PowerMill.DoCommand("EDIT BOUNDARY \"" + Name + "\" INSERT FILE \"" + file.Path + "\"");
         }
 
@@ -122,6 +124,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public void Flat()
         {
+            Unlock();
             PowerMill.DoCommand(string.Format("EDIT BOUNDARY \"{0}\" CURVEEDITOR START", Name));
             PowerMill.DoCommand("CURVEEDITOR FLATTEN SELECTED");
             PowerMill.DoCommand("CURVEEDITOR FINISH ACCEPT");
@@ -133,6 +136,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <param name="smashTolerance">The tolerance used to polygonise boundary.</param>
         public void Smash(double smashTolerance)
         {
+            Unlock();
             PowerMill.DoCommand(string.Format("EDIT BOUNDARY \"{0}\" SMASH {1}", Name, smashTolerance));
         }
 
@@ -145,6 +149,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             if (boundary == null || !boundary.Exists)
                 throw new ArgumentNullException("boundary", "Boundary not found");
 
+            Unlock();
             PowerMill.DoCommand("EDIT BOUNDARY \"" + Name + "\" INSERT BOUNDARY \"" + boundary.Name + "\"");
         }
 
@@ -159,6 +164,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             if (boundary == null || !boundary.Exists)
                 throw new ArgumentNullException("boundary", "Boundary not found");
 
+            Unlock();
             PowerMill.DoCommand("EDIT BOUNDARY \"" + Name + "\" INSERT BOUNDARY \"" + boundary.Name + "\"");
         }
 
