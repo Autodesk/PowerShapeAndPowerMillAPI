@@ -53,6 +53,11 @@ namespace Autodesk.ProductInterface.PowerMILL
         protected PMFeatureSetsCollection _featureSets;
 
         /// <summary>
+        /// The folders of the explorer.
+        /// </summary>
+        protected PMFolders _folders;
+
+        /// <summary>
         /// The list of Groups in the Project.
         /// </summary>
         protected PMGroupsCollection _groups;
@@ -205,6 +210,14 @@ namespace Autodesk.ProductInterface.PowerMILL
         }
 
         /// <summary>
+        /// Gets the folders of the PowerMill explorer.
+        /// </summary>
+        public PMFolders Folders
+        {
+            get { return _folders; }
+        }
+
+        /// <summary>
         /// Gets the collection of Groups currently in PowerMILL.
         /// </summary>
         public PMGroupsCollection Groups
@@ -338,6 +351,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             _boundaries = new PMBoundariesCollection(_powerMILL);
             _featureGroups = new PMFeatureGroupsCollection(_powerMILL);
             _featureSets = new PMFeatureSetsCollection(_powerMILL);
+            _folders = new PMFolders(_powerMILL);
             _groups = new PMGroupsCollection(_powerMILL);
             _levelsOrSets = new PMLevelOrSetsCollection(_powerMILL);
             _machineTools = new PMMachineToolsCollection(_powerMILL);

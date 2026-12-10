@@ -91,6 +91,7 @@
     <Compile Include="PMEntityTests\PMBoundaryTests.cs" />
     <Compile Include="PMEntityTests\PMFeatureGroupTests.cs" />
     <Compile Include="PMEntityTests\PMFeatureSetTests.cs" />
+    <Compile Include="PMEntityTests\PMFoldersTest.cs" />
     <Compile Include="PMEntityTests\PMLevelOrSetTests.cs" />
     <Compile Include="PMEntityTests\PMMacroTest.cs" />
     <Compile Include="PMEntityTests\PMModelTest.cs" />
