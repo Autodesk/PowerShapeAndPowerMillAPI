@@ -526,12 +526,21 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <param name="projectDirectory">The project directory path for the PowerMILL project.</param>
         /// <param name="openReadOnly">If true it will open as read only.</param>
         /// <returns>The loaded project.</returns>
+        /// <exception cref="InvalidOperationException">The active project has unsaved changes.</exception>
         public PMProject LoadProject(FileSystem.Directory projectDirectory, bool openReadOnly = false)
         {
             //Test that the file exists
             if (projectDirectory.Exists == false)
             {
                 throw new Exception("The PowerMILL project does not exists");
+            }
+
+            // PowerMill asks whether to save the active project's changes before it opens another one, and the
+            // question blocks the call: the caller saves the project or closes it without saving first
+            if (GetPowerMillParameter("project_modified()").Trim() == "1")
+            {
+                throw new InvalidOperationException(
+                    "The active project has unsaved changes. Save it, or close it with CloseProject, before loading another project.");
             }
             _activeProject = new PMProject(this, projectDirectory, openReadOnly);
             return _activeProject;

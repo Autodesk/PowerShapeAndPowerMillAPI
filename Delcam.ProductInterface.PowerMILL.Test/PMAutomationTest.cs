@@ -82,6 +82,27 @@ namespace Autodesk.ProductInterface.PowerMILLTest
         }
 
         [Test]
+        public void LoadProjectWithUnsavedChangesTest()
+        {
+            // PowerMill asks whether to save the changes before opening another project, which blocks the call
+            _powerMill.CloseProject();
+            _powerMill.ActiveProject.Tools.CreateEndMillTool();
+            try
+            {
+                Assert.Throws<InvalidOperationException>(() => _powerMill.LoadProject(Files.TestFiles.SimplePmProject1));
+            }
+            finally
+            {
+                _powerMill.CloseProject();
+            }
+
+            // Without changes the project loads
+            _powerMill.LoadProject(Files.TestFiles.SimplePmProject1);
+            Assert.That(_powerMill.ActiveProject.Toolpaths.Count, Is.EqualTo(4));
+            _powerMill.CloseProject();
+        }
+
+        [Test]
         public void CloseProject()
         {
             _powerMill.Execute(string.Format("PROJECT OPEN {0}", Files.TestFiles.SimplePmProject1.Path));
