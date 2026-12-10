@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Xml;
 
 namespace Autodesk.ProductInterface.PowerMILL
@@ -805,8 +806,23 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return null;
             }
-            xmlResponse.LoadXml(response);
+            // PowerMill does not escape '&' and '<' in text values (a project path, an entity name), so escape them
+            xmlResponse.LoadXml(EscapeTextCharacters((string) response));
             return xmlResponse;
+        }
+
+        /// <summary>
+        /// Escapes the '&amp;' and '&lt;' characters of a PowerMill XML response that are text, not markup.
+        /// </summary>
+        /// <param name="response">The response from PowerMill.</param>
+        /// <returns>The response with those characters escaped.</returns>
+        private static string EscapeTextCharacters(string response)
+        {
+            // PowerMill never escapes its values, so every '&' is text
+            var escaped = response.Replace("&", "&amp;");
+
+            // A '<' that does not open a whole tag is text
+            return Regex.Replace(escaped, @"<(?!/?[A-Za-z_][\w.:-]*(?:\s[^<>]*)?/?>)", "&lt;");
         }
 
         #endregion

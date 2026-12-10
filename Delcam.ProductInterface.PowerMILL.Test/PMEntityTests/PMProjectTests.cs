@@ -176,6 +176,24 @@ namespace Autodesk.ProductInterface.PowerMILLTest
         }
 
         [Test]
+        public void DirectoryWithAmpersandTest()
+        {
+            var folder = new FileSystem.Directory(FileSystem.Directory.CreateTemporaryDirectory(true), "A & B");
+            folder.Create();
+            try
+            {
+                _powerMILL.ActiveProject.SaveAs(new FileSystem.Directory(folder, "Project"));
+
+                Assert.That(_powerMILL.ActiveProject.Directory.Path, Does.Contain("A & B"));
+            }
+            finally
+            {
+                _powerMILL.CloseProject();
+                folder.ParentDirectory.Delete();
+            }
+        }
+
+        [Test]
         public void CreateCylinderBlockTest()
         {
             _powerMILL.ActiveProject.CreateCylinderBlock(new Point(-2, -5, -1), 11, 3, 15);

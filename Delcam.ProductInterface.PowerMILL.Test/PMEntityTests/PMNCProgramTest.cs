@@ -47,6 +47,19 @@ namespace Autodesk.ProductInterface.PowerMILLTest.PMEntityTests
         #region Test properties
 
         [Test]
+        public void ToolpathsWithAmpersandInNameTest()
+        {
+            var first = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            var second = _powerMILL.ActiveProject.Toolpaths.CreateDrillingToolpath();
+            second.Name = "R&D";
+            var ncProgram = _powerMILL.ActiveProject.NCPrograms.CreateNCProgram("Ampersand");
+            ncProgram.AddToolpath(first.Name);
+            ncProgram.AddToolpath(second.Name);
+
+            Assert.That(ncProgram.Toolpaths.Select(x => x.Name), Is.EqualTo(new[] {first.Name, "R&D"}));
+        }
+
+        [Test]
         public void Delete()
         {
             PMNCProgram nc = _powerMILL.ActiveProject.NCPrograms.CreateNCProgram("1");

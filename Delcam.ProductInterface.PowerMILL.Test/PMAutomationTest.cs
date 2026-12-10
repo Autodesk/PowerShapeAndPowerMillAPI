@@ -95,6 +95,15 @@ namespace Autodesk.ProductInterface.PowerMILLTest
         }
 
         [Test]
+        public void GetPowerMillParameterWithAmpersandAndLessThanTest()
+        {
+            // PowerMill returns these values unescaped inside its XML response
+            Assert.That(_powerMill.GetPowerMillParameter("'A & B'"), Is.EqualTo("A & B"));
+            Assert.That(_powerMill.GetPowerMillParameter("'A < B'"), Is.EqualTo("A < B"));
+            Assert.That(_powerMill.GetPowerMillParameter("'R&D <1> &amp;'"), Is.EqualTo("R&D <1> &amp;"));
+        }
+
+        [Test]
         public void RunMacro()
         {
             _powerMill.RunMacro(Files.TestFiles.MacroCreateNcProgram);
