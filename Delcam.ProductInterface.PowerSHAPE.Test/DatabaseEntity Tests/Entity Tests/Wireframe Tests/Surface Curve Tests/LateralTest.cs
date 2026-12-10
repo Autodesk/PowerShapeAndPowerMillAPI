@@ -8,6 +8,7 @@
 // **********************************************************************
 
 using System;
+using Autodesk.Geometry;
 using Autodesk.ProductInterface.PowerSHAPE;
 using NUnit.Framework;
 
@@ -47,6 +48,28 @@ namespace Autodesk.ProductInterface.PowerSHAPETest
         public void LateralIdentifierTest()
         {
             IdentifierTest("SURFACE['" + _parentSurface.Name + "'].LATERAL");
+        }
+
+        /// <summary>
+        /// A test for Rotate when another entity is selected
+        /// </summary>
+        [Test]
+        public void RotateLateralDoesNotRotateSelectedEntityTest()
+        {
+            PSLateral lateral = _surfaceCurves[0];
+            Point startPoint = lateral.StartPoint;
+
+            // Create a line and leave only the line selected
+            var line = _powerSHAPE.ActiveModel.Lines.CreateLine(new Point(1000, 0, 0), new Point(1010, 0, 0));
+            _powerSHAPE.ActiveModel.ClearSelectedItems();
+            line.AddToSelection(true);
+
+            // Rotate lateral
+            lateral.Rotate(Axes.Z, 90, new Point(0, 0, 0));
+
+            // Check that the lateral was rotated and the line was not
+            Assert.AreNotEqual(startPoint, lateral.StartPoint, "Lateral was not rotated");
+            Assert.AreEqual(new Point(1010, 0, 0), line.EndPoint, "The selected line was rotated");
         }
 
         /// <summary>
