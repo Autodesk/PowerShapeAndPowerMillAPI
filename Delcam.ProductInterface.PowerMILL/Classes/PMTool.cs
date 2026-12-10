@@ -10,6 +10,7 @@
 using System;
 using Autodesk.FileSystem;
 using Autodesk.Geometry;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -68,7 +69,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     Convert.ToDouble(
-                        PowerMill.GetPowerMillEntityParameter("tool", Name, "length").Trim());
+                        PowerMill.GetPowerMillEntityParameter("tool", Name, "length").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" LENGTH \"" + value + "\"", "TOOL ACCEPT"); }
         }
@@ -110,7 +111,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     Convert.ToDouble(
-                        PowerMill.GetPowerMillEntityParameter("tool", Name, "diameter").Trim());
+                        PowerMill.GetPowerMillEntityParameter("tool", Name, "diameter").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" DIAMETER \"" + value + "\"", "TOOL ACCEPT"); }
         }
@@ -124,7 +125,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     Convert.ToDouble(
-                        PowerMill.GetPowerMillEntityParameter("tool", Name, "overhang").Trim());
+                        PowerMill.GetPowerMillEntityParameter("tool", Name, "overhang").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" OVERHANG " + value, "TOOL ACCEPT"); }
         }
@@ -253,7 +254,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the shank");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -273,7 +274,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the shank");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -293,7 +294,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the shank");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -331,7 +332,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the holder");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -351,7 +352,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the holder");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -371,7 +372,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 throw new IndexOutOfRangeException(
                     "The specified index is greater than the number of elements in the holder");
             }
-            return Convert.ToDouble(result);
+            return Convert.ToDouble(result, CultureInfo.InvariantCulture);
         }
 
         /// <summary>

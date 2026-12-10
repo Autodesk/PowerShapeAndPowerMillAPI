@@ -11,6 +11,7 @@ using System;
 using System.Linq;
 using Autodesk.Geometry;
 using Autodesk.ProductInterface.Properties;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -117,10 +118,10 @@ namespace Autodesk.ProductInterface.PowerMILL
                     //uses different method of retrieving toolpath stats.
                     var arcLength =
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("toolpath",Name,"Statistics.CuttingMoves.Lengths.arcs"));
+                            PowerMill.GetPowerMillEntityParameter("toolpath",Name,"Statistics.CuttingMoves.Lengths.arcs"), CultureInfo.InvariantCulture);
                     var linearLength =
                         Convert.ToDouble(
-                            PowerMill.GetPowerMillEntityParameter("toolpath", Name, "Statistics.CuttingMoves.Lengths.Linear"));
+                            PowerMill.GetPowerMillEntityParameter("toolpath", Name, "Statistics.CuttingMoves.Lengths.Linear"), CultureInfo.InvariantCulture);
                     return arcLength + linearLength;
 
                     // PowerMill 2011 and under 
@@ -129,7 +130,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                 PowerMill.DoCommand("FORM TOOLPATHSTATS", "TOOLPATHSTATS CANCEL");
                 var length =
                     Convert.ToDouble(
-                        PowerMill.DoCommandEx("print formvalue ToolpathStats.TotalCutLength").ToString().TrimEnd());
+                        PowerMill.DoCommandEx("print formvalue ToolpathStats.TotalCutLength").ToString().TrimEnd(), CultureInfo.InvariantCulture);
                 IsActive = false;
                 return length;
             }
@@ -367,9 +368,9 @@ namespace Autodesk.ProductInterface.PowerMILL
                     !tpBlockYmin.Contains("#ERROR") && !tpBlockYmax.Contains("#ERROR") &&
                     !tpBlockZmin.Contains("#ERROR") && !tpBlockZmax.Contains("#ERROR"))
                 {
-                    boundingBox = new BoundingBox(Convert.ToDouble(tpBlockXmin), Convert.ToDouble(tpBlockXmax),
-                                                  Convert.ToDouble(tpBlockYmin), Convert.ToDouble(tpBlockYmax),
-                                                  Convert.ToDouble(tpBlockZmin), Convert.ToDouble(tpBlockZmax));
+                    boundingBox = new BoundingBox(Convert.ToDouble(tpBlockXmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockXmax, CultureInfo.InvariantCulture),
+                                                  Convert.ToDouble(tpBlockYmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockYmax, CultureInfo.InvariantCulture),
+                                                  Convert.ToDouble(tpBlockZmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockZmax, CultureInfo.InvariantCulture));
                 }
                 return boundingBox;
             }
@@ -469,7 +470,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     (int) double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_point_count(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ")"));
+                        PowerMill.GetPowerMillParameter("segment_point_count(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ")"), CultureInfo.InvariantCulture);
             }
             throw new IndexOutOfRangeException(
                 $"{segmentNumber} is greater than the {numberOfSegments} segments in this toolpath.");
@@ -482,7 +483,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_length(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ")"));
+                        PowerMill.GetPowerMillParameter("segment_get_length(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ")"), CultureInfo.InvariantCulture);
             }
             throw new IndexOutOfRangeException(
                 $"{segmentNumber} is greater than the {numberOfSegments} segments in this toolpath.");
@@ -500,11 +501,11 @@ namespace Autodesk.ProductInterface.PowerMILL
             if (pointNumber < numberOfPoints)
             {
                 var x = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.X"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.X"), CultureInfo.InvariantCulture);
                 var y = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.Y"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.Y"), CultureInfo.InvariantCulture);
                 var z = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.Z"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").Position.Z"), CultureInfo.InvariantCulture);
                 return new Point(x, y, z);
             }
             throw new IndexOutOfRangeException(
@@ -523,11 +524,11 @@ namespace Autodesk.ProductInterface.PowerMILL
             if (pointNumber < numberOfPoints)
             {
                 var i = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[0]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[0]"), CultureInfo.InvariantCulture);
                 var j = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[1]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[1]"), CultureInfo.InvariantCulture);
                 var k = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[2]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").ToolAxis[2]"), CultureInfo.InvariantCulture);
                 return new Vector(i, j, k);
             }
             throw new IndexOutOfRangeException(
@@ -546,11 +547,11 @@ namespace Autodesk.ProductInterface.PowerMILL
             if (pointNumber < numberOfPoints)
             {
                 var i = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[0]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[0]"), CultureInfo.InvariantCulture);
                 var j = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[1]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[1]"), CultureInfo.InvariantCulture);
                 var k = double.Parse(
-                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[2]"));
+                        PowerMill.GetPowerMillParameter("segment_get_point(entity('toolpath', \"" + Name + "\"), " + segmentNumber + ", " + pointNumber + ").OrientationVector[2]"), CultureInfo.InvariantCulture);
                 return new Vector(i, j, k);
             }
             throw new IndexOutOfRangeException(
@@ -587,7 +588,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double SurfaceSpeed
         {
-            get { return double.Parse(GetParameter(Resources.SurfaceSpeed)); }
+            get { return double.Parse(GetParameter(Resources.SurfaceSpeed), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.SurfaceSpeed, value); }
         }
 
@@ -597,7 +598,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double CuttingFeed
         {
-            get { return double.Parse(GetParameter(Resources.CuttingFeed)); }
+            get { return double.Parse(GetParameter(Resources.CuttingFeed), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.CuttingFeed, value); }
         }
 
@@ -607,7 +608,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public MM FeedPerTooth
         {
-            get { return double.Parse(GetParameter(Resources.FeedPerTooth)); }
+            get { return double.Parse(GetParameter(Resources.FeedPerTooth), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.FeedPerTooth, (double)value); }
         }
 
@@ -616,7 +617,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double LeadInFactor
         {
-            get { return double.Parse(GetParameter(Resources.LeadInFactor)); }
+            get { return double.Parse(GetParameter(Resources.LeadInFactor), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.LeadInFactor, value); }
         }
 
@@ -625,7 +626,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double LeadOutFactor
         {
-            get { return double.Parse(GetParameter(Resources.LeadOutFactor)); }
+            get { return double.Parse(GetParameter(Resources.LeadOutFactor), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.LeadOutFactor, value); }
         }
 
@@ -634,7 +635,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double PlungingFeed
         {
-            get { return double.Parse(GetParameter(Resources.PlungingFeed)); }
+            get { return double.Parse(GetParameter(Resources.PlungingFeed), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.PlungingFeed, value); }
         }
 
@@ -644,7 +645,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double SkimFeed
         {
-            get { return double.Parse(GetParameter(Resources.SkimFeed)); }
+            get { return double.Parse(GetParameter(Resources.SkimFeed), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.SkimFeed, value); }
         }
 
@@ -654,7 +655,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double SpindleSpeed
         {
-            get { return double.Parse(GetParameter(Resources.SpindleSpeed)); }
+            get { return double.Parse(GetParameter(Resources.SpindleSpeed), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.SpindleSpeed, value); }
         }
 
@@ -663,7 +664,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public MM StartPointApproachDistance
         {
-            get { return double.Parse(GetParameter(Resources.StartPointApproachDistance)); }
+            get { return double.Parse(GetParameter(Resources.StartPointApproachDistance), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.StartPointApproachDistance, (double)value); }
         }
 
@@ -704,7 +705,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double StartPointPositionX
         {
-            get { return double.Parse(GetParameter(Resources.StartPointPositionX)); }
+            get { return double.Parse(GetParameter(Resources.StartPointPositionX), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -712,7 +713,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double StartPointPositionY
         {
-            get { return double.Parse(GetParameter(Resources.StartPointPositionY)); }
+            get { return double.Parse(GetParameter(Resources.StartPointPositionY), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -720,7 +721,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double StartPointPositionZ
         {
-            get { return double.Parse(GetParameter(Resources.StartPointPositionZ)); }
+            get { return double.Parse(GetParameter(Resources.StartPointPositionZ), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -728,7 +729,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public MM EndPointApproachDistance
         {
-            get { return double.Parse(GetParameter(Resources.EndPointApproachDistance)); }
+            get { return double.Parse(GetParameter(Resources.EndPointApproachDistance), CultureInfo.InvariantCulture); }
             set { SetParameter(Resources.EndPointApproachDistance, (double)value); }
         }
 
@@ -769,7 +770,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double EndPointPositionX
         {
-            get { return double.Parse(GetParameter(Resources.EndPointPositionX)); }
+            get { return double.Parse(GetParameter(Resources.EndPointPositionX), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -777,7 +778,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double EndPointPositionY
         {
-            get { return double.Parse(GetParameter(Resources.EndPointPositionY)); }
+            get { return double.Parse(GetParameter(Resources.EndPointPositionY), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -785,7 +786,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public double EndPointPositionZ
         {
-            get { return double.Parse(GetParameter(Resources.EndPointPositionZ)); }
+            get { return double.Parse(GetParameter(Resources.EndPointPositionZ), CultureInfo.InvariantCulture); }
         }
 
         /// <summary>
@@ -795,7 +796,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var rapid = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Rapid"));
+                var rapid = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Rapid"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(rapid);
             }
         }
@@ -807,7 +808,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var plunge = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Plunge"));
+                var plunge = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Plunge"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(plunge);
             }
         }
@@ -819,7 +820,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var ramp = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Ramp"));
+                var ramp = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Ramp"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(ramp);
             }
         }
@@ -831,7 +832,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var others = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Others"));
+                var others = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Others"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(others);
             }
         }
@@ -843,7 +844,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var linear = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Linear"));
+                var linear = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Linear"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(linear);
             }
         }
@@ -855,7 +856,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var arcs = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Arcs"));
+                var arcs = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Arcs"), CultureInfo.InvariantCulture);
                 return TimeSpan.FromMinutes(arcs);
             }
         }
@@ -867,12 +868,12 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                var rapid = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Rapid"));
-                var plunge = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Plunge"));
-                var ramp = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Ramp"));
-                var others = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Others"));
-                var linear = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Linear"));
-                var arcs = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Arcs"));
+                var rapid = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Rapid"), CultureInfo.InvariantCulture);
+                var plunge = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Plunge"), CultureInfo.InvariantCulture);
+                var ramp = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Ramp"), CultureInfo.InvariantCulture);
+                var others = double.Parse(GetParameter("Statistics.LeadsandLinks.Times.Others"), CultureInfo.InvariantCulture);
+                var linear = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Linear"), CultureInfo.InvariantCulture);
+                var arcs = double.Parse(GetParameter("Statistics.CuttingMoves.Times.Arcs"), CultureInfo.InvariantCulture);
                 var total = rapid + plunge + ramp + others + linear + arcs;
                 return TimeSpan.FromMinutes(total);
             }

@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Geometry;
 using Autodesk.ProductInterface.Properties;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -179,7 +180,7 @@ namespace Autodesk.ProductInterface.PowerMILL
                     for (int i = 0; i <= spl.Length - 1; i++)
                     {
                         double splDouble = 0.0;
-                        if (double.TryParse(spl[i], out splDouble))
+                        if (double.TryParse(spl[i], NumberStyles.Float, CultureInfo.InvariantCulture, out splDouble))
                         {
                             Sizes[counter] = splDouble;
                             counter += 1;
@@ -238,7 +239,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <returns>output will be converted to <see cref="double"/></returns>
         internal double GetParameterDoubleValue(string paramter)
         {
-            return Convert.ToDouble(GetParameter(paramter));
+            return Convert.ToDouble(GetParameter(paramter), CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -279,7 +280,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         internal string SetParameter(string paramter, double value)
         {
             var result =
-                PowerMill.DoCommandEx(string.Format(Resources.SetParameterNumaricValue, Identifier, Name, paramter, value))
+                PowerMill.DoCommandEx(string.Format(CultureInfo.InvariantCulture, Resources.SetParameterNumaricValue, Identifier, Name, paramter, value))
                          .ToString();
             ValidateOutput(result, paramter);
             return result;
@@ -293,7 +294,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// <returns>Not all parameters return a value after edit</returns>
         internal string SetParameter(string paramter, bool value)
         {
-            return SetParameter(paramter, Convert.ToDouble(value));
+            return SetParameter(paramter, Convert.ToDouble(value, CultureInfo.InvariantCulture));
         }
 
         /// <summary>

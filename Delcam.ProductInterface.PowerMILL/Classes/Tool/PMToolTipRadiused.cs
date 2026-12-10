@@ -9,6 +9,7 @@
 
 using System;
 using Autodesk.Geometry;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -50,7 +51,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return
                     Convert.ToDouble(
-                        PowerMill.GetPowerMillEntityParameter("tool", Name, "tipradius").Trim());
+                        PowerMill.GetPowerMillEntityParameter("tool", Name, "tipradius").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" TIPRADIUS " + value, "TOOL ACCEPT"); }
         }

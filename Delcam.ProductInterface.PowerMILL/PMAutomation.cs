@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Xml;
 
@@ -711,7 +712,7 @@ namespace Autodesk.ProductInterface.PowerMILL
 
             // If echo commands is enabled, response needs to be cleaned.
             double resultCheck;
-            if (!double.TryParse(response.ToString(), out resultCheck))
+            if (!double.TryParse(response.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out resultCheck))
             {
                 var result = response.ToString().Trim();
                 if (result.StartsWith("Process Command :"))
@@ -794,7 +795,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             }
 
             var converter = TypeDescriptor.GetConverter(typeof(T));
-            return (T)converter.ConvertFromString(parameterString);
+            return (T)converter.ConvertFromString(null, CultureInfo.InvariantCulture, parameterString);
         }
 
         public XmlDocument GetPowerMillParameterXML(string getParameterString)

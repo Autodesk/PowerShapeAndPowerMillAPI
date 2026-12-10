@@ -9,6 +9,7 @@
 
 using System;
 using Autodesk.Geometry;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -49,7 +50,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             get
             {
                 return
-                    Convert.ToDouble(PowerMill.GetPowerMillEntityParameter("tool", Name, "pitch").Trim());
+                    Convert.ToDouble(PowerMill.GetPowerMillEntityParameter("tool", Name, "pitch").Trim(), CultureInfo.InvariantCulture);
             }
             set { PowerMill.DoCommand("EDIT TOOL \"" + Name + "\" PITCH \"" + value + "\"", "TOOL ACCEPT"); }
         }

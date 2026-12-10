@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Autodesk.FileSystem;
 using Autodesk.Geometry;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -506,9 +507,9 @@ namespace Autodesk.ProductInterface.PowerMILL
             var tpBlockZmin = _powerMILL.GetPowerMillParameter("Block.Limits.ZMin");
             var tpBlockZmax = _powerMILL.GetPowerMillParameter("Block.Limits.ZMax");
 
-            BoundingBox boundingBox = new BoundingBox(Convert.ToDouble(tpBlockXmin), Convert.ToDouble(tpBlockXmax),
-                                                      Convert.ToDouble(tpBlockYmin), Convert.ToDouble(tpBlockYmax),
-                                                      Convert.ToDouble(tpBlockZmin), Convert.ToDouble(tpBlockZmax));
+            BoundingBox boundingBox = new BoundingBox(Convert.ToDouble(tpBlockXmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockXmax, CultureInfo.InvariantCulture),
+                                                      Convert.ToDouble(tpBlockYmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockYmax, CultureInfo.InvariantCulture),
+                                                      Convert.ToDouble(tpBlockZmin, CultureInfo.InvariantCulture), Convert.ToDouble(tpBlockZmax, CultureInfo.InvariantCulture));
                         
             return boundingBox;
         }

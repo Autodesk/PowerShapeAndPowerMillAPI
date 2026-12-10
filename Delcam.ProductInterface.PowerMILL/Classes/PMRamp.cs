@@ -10,6 +10,7 @@
 using System;
 using Autodesk.Geometry;
 using Autodesk.ProductInterface.Properties;
+using System.Globalization;
 
 namespace Autodesk.ProductInterface.PowerMILL
 {
@@ -51,7 +52,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public Degree MaxZigAngle
         {
-            get { return new Degree(Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.MaxZigAngle)))); }
+            get { return new Degree(Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.MaxZigAngle)), CultureInfo.InvariantCulture)); }
             set { _toolpath.SetParameter(GetPropertyFullName(Resources.MaxZigAngle), value.Value); }
         }
 
@@ -84,7 +85,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.CircleDiameter)))};
+                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.CircleDiameter)), CultureInfo.InvariantCulture)};
             }
             set { _toolpath.SetParameter(GetPropertyFullName(Resources.CircleDiameter), value.Value); }
         }
@@ -98,7 +99,7 @@ namespace Autodesk.ProductInterface.PowerMILL
             {
                 return Convert.ToBoolean(Convert.ToInt16(_toolpath.GetParameter(GetPropertyFullName(Resources.ClosedSegments))));
             }
-            set { _toolpath.SetParameter(GetPropertyFullName(Resources.ClosedSegments), Convert.ToDouble(value)); }
+            set { _toolpath.SetParameter(GetPropertyFullName(Resources.ClosedSegments), Convert.ToDouble(value, CultureInfo.InvariantCulture)); }
         }
 
         /// <summary>
@@ -130,7 +131,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.RampHeightValue)))};
+                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.RampHeightValue)), CultureInfo.InvariantCulture)};
             }
             set { _toolpath.SetParameter(GetPropertyFullName(Resources.RampHeightValue), value.Value); }
         }
@@ -141,7 +142,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         public bool FiniteRamp
         {
             get { return Convert.ToBoolean(Convert.ToInt16(_toolpath.GetParameter(GetPropertyFullName(Resources.FiniteRamp)))); }
-            set { _toolpath.SetParameter(GetPropertyFullName(Resources.FiniteRamp), Convert.ToDouble(value)); }
+            set { _toolpath.SetParameter(GetPropertyFullName(Resources.FiniteRamp), Convert.ToDouble(value, CultureInfo.InvariantCulture)); }
         }
 
         /// <summary>
@@ -154,7 +155,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         {
             get
             {
-                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.FiniteRampLength)))};
+                return new MM {Value = Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.FiniteRampLength)), CultureInfo.InvariantCulture)};
             }
             set { _toolpath.SetParameter(GetPropertyFullName(Resources.FiniteRampLength), value.Value); }
         }
@@ -166,7 +167,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         public bool ZagAngle
         {
             get { return Convert.ToBoolean(Convert.ToInt16(_toolpath.GetParameter(GetPropertyFullName(Resources.ZagAngle)))); }
-            set { _toolpath.SetParameter(GetPropertyFullName(Resources.ZagAngle), Convert.ToDouble(value)); }
+            set { _toolpath.SetParameter(GetPropertyFullName(Resources.ZagAngle), Convert.ToDouble(value, CultureInfo.InvariantCulture)); }
         }
 
         /// <summary>
@@ -174,7 +175,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         /// </summary>
         public Degree ZagAngleMaximum
         {
-            get { return new Degree(Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.ZagAngleMaximum)))); }
+            get { return new Degree(Convert.ToDouble(_toolpath.GetParameter(GetPropertyFullName(Resources.ZagAngleMaximum)), CultureInfo.InvariantCulture)); }
             set { _toolpath.SetParameter(GetPropertyFullName(Resources.ZagAngleMaximum), value.ToString()); }
         }
 
@@ -185,7 +186,7 @@ namespace Autodesk.ProductInterface.PowerMILL
         public bool Extend
         {
             get { return Convert.ToBoolean(Convert.ToInt16(_toolpath.GetParameter(GetPropertyFullName(Resources.Extend)))); }
-            set { _toolpath.SetParameter(GetPropertyFullName(Resources.Extend), Convert.ToDouble(value)); }
+            set { _toolpath.SetParameter(GetPropertyFullName(Resources.Extend), Convert.ToDouble(value, CultureInfo.InvariantCulture)); }
         }
     }
 }
