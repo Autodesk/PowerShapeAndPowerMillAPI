@@ -144,6 +144,14 @@ namespace Autodesk.ProductInterface.PowerMILL
         }
 
         /// <summary>
+        /// Gets the safe area of the toolpath: where rapid moves are made.
+        /// </summary>
+        public PMSafeArea SafeArea
+        {
+            get { return new PMSafeArea(this); }
+        }
+
+        /// <summary>
         /// Gets the name of the tool associated with this toolpath from PowerMill.
         /// </summary>
         public string ToolName

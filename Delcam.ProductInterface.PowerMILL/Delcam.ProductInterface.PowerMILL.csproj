@@ -111,6 +111,13 @@
     <Compile Include="Classes\Tool\PMToolGroovingTurning.cs" />
     <Compile Include="Classes\Tool\PMToolProfilingTurning.cs" />
     <Compile Include="Enums\BoundaryBooleanTypes.cs" />
+    <Compile Include="Enums\ConstraintFunctions.cs" />
+    <Compile Include="Enums\LinkConstraintTypes.cs" />
+    <Compile Include="Enums\PointDistributionFilters.cs" />
+    <Compile Include="Enums\SafeAreaCoordinateSystems.cs" />
+    <Compile Include="Enums\SafeAreaMeasureFrom.cs" />
+    <Compile Include="Enums\SafeAreaTypes.cs" />
+    <Compile Include="Enums\SkimPlaneTypes.cs" />
     <Compile Include="Enums\DefaultLinkTypes.cs" />
     <Compile Include="Enums\MoveDirection.cs" />
     <Compile Include="Classes\PMConnections.cs" />
@@ -129,6 +136,9 @@
     <Compile Include="Classes\PMEntity.cs" />
     <Compile Include="Classes\PMEntityFactory.cs" />
     <Compile Include="Classes\PMFeatureSet.cs" />
+    <Compile Include="Classes\PMLinkConstraint.cs" />
+    <Compile Include="Classes\PMSafeArea.cs" />
+    <Compile Include="Classes\ParameterValues.cs" />
     <Compile Include="Classes\PMFeatureSetsCollection.cs" />
     <Compile Include="Classes\PMGroup.cs" />
     <Compile Include="Classes\PMGroupsCollection.cs" />
